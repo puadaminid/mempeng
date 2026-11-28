@@ -9,6 +9,7 @@ import '../data/db.dart';
 import '../domain/rules.dart';
 import '../features/methods/method.dart';
 import '../services/blocker.dart';
+import '../services/floating_timer.dart';
 import '../services/notifications.dart';
 
 final dbProvider = Provider<AppDatabase>((ref) => throw UnimplementedError());
@@ -78,6 +79,7 @@ class AppSettings {
     this.eveningMinute,
     this.blockEnabled = true,
     this.seenIntros = const {},
+    this.darkMode = true,
   });
 
   final int focusMin;
@@ -88,6 +90,9 @@ class AppSettings {
   final bool blockEnabled;
   final Set<String> seenIntros;
 
+  /// Dark is the default look; light stays available in Settings.
+  final bool darkMode;
+
   AppSettings copyWith({
     int? focusMin,
     int? breakMin,
@@ -96,6 +101,7 @@ class AppSettings {
     int? Function()? eveningMinute,
     bool? blockEnabled,
     Set<String>? seenIntros,
+    bool? darkMode,
   }) => AppSettings(
     focusMin: focusMin ?? this.focusMin,
     breakMin: breakMin ?? this.breakMin,
@@ -104,6 +110,7 @@ class AppSettings {
     eveningMinute: eveningMinute != null ? eveningMinute() : this.eveningMinute,
     blockEnabled: blockEnabled ?? this.blockEnabled,
     seenIntros: seenIntros ?? this.seenIntros,
+    darkMode: darkMode ?? this.darkMode,
   );
 }
 
@@ -121,6 +128,7 @@ class SettingsController extends Notifier<AppSettings> {
       eveningMinute: p.getInt('eveningMinute'),
       blockEnabled: p.getBool('blockEnabled') ?? true,
       seenIntros: (p.getStringList('seenIntros') ?? const []).toSet(),
+      darkMode: p.getBool('darkMode') ?? true,
     );
   }
 
@@ -158,6 +166,11 @@ class SettingsController extends Notifier<AppSettings> {
         : await _p.setInt('eveningMinute', minute);
   }
 
+  Future<void> setDarkMode(bool v) async {
+    state = state.copyWith(darkMode: v);
+    await _p.setBool('darkMode', v);
+  }
+
   Future<void> markIntroSeen(String methodId) async {
     final s = {...state.seenIntros, methodId};
     state = state.copyWith(seenIntros: s);
@@ -168,3 +181,6 @@ class SettingsController extends Notifier<AppSettings> {
 final settingsProvider = NotifierProvider<SettingsController, AppSettings>(
   SettingsController.new,
 );
+
+/// Laptop: the small always-on-top timer window (no-op elsewhere).
+final floatingTimerProvider = Provider<FloatingTimer>((ref) => FloatingTimer());

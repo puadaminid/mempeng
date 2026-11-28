@@ -120,6 +120,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
           children: [
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.settingsDarkMode),
+              value: s.darkMode,
+              onChanged: ctrl.setDarkMode,
+            ),
             header(l.settingsTimer, MethodIds.pomodoro),
             stepper(
               l.settingsFocusMin,

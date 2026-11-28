@@ -433,4 +433,50 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get settingsSoundNoteLaptop =>
       'Biarkan jendela Mempeng terbuka (boleh di belakang) supaya nada terdengar tepat waktu.';
+
+  @override
+  String get settingsDarkMode => 'Mode gelap';
+
+  @override
+  String focusPanelNext(String title) {
+    return 'Berikutnya: $title';
+  }
+
+  @override
+  String get focusPanelFree => 'Sesi bebas, tanpa tugas tertentu';
+
+  @override
+  String get focusStart => 'Mulai fokus';
+
+  @override
+  String get floatOpen => 'Mengambang';
+
+  @override
+  String get floatHint =>
+      'Timer kecil yang selalu di atas app lain. Kamu bisa terus bekerja di laptop.';
+
+  @override
+  String get floatUnsupported =>
+      'Browser ini belum mendukung jendela mengambang. Coba Safari atau Chrome terbaru.';
+
+  @override
+  String get floatPaused => 'dijeda';
+
+  @override
+  String get floatBreak => 'jeda';
+
+  @override
+  String get floatDone => 'selesai';
+
+  @override
+  String get focusStopSession => 'Hentikan sesi';
+
+  @override
+  String get sideReflection => 'Refleksi';
+
+  @override
+  String get sideMethods => 'Metode';
+
+  @override
+  String get tasksTitle => 'Catatan tugas';
 }

@@ -3,13 +3,13 @@
 App fokus berbasis metode ilmiah untuk Android dan iOS. Gratis, tanpa akun, semua data di perangkat.
 
 ## Versi laptop (Windows, Mac, Linux)
-Versi laptop adalah web app yang bisa di-install (PWA). Di layar lebar (≥ 1100 px) semua fitur tampil dalam satu halaman: Hari ini · Inbox · Refleksi · Metode. Sesi fokus memenuhi layar dengan timer besar.
+Versi laptop adalah web app yang bisa di-install (PWA), alamatnya https://puadaminid.github.io/mempeng/. Di layar lebar (≥ 1100 px) halaman utama berisi catatan tugas (Hari ini + Inbox) di kiri, Pomodoro di tengah, dan Refleksi/Metode di kanan, dengan mode gelap bawaan. Saat sesi dimulai, timer juga muncul di jendela kecil mengambang (Picture-in-Picture) yang selalu di atas app lain; tombol play/pause di jendela itu menjeda sesi. Jalan di Safari dan Chrome.
 
 Cara memasang:
 1. Unggah isi folder `build/web` (atau `mempeng-laptop-web.zip`) ke hosting HTTPS gratis. Pilihan termudah:
    - **GitHub Pages**: taruh proyek di repo GitHub; workflow `.github/workflows/pages.yml` membangun dan menerbitkannya otomatis. Aktifkan di Settings → Pages → Source: GitHub Actions.
    - **Netlify Drop**: buka app.netlify.com/drop lalu seret folder `web` ke sana.
-2. Buka alamatnya di Chrome atau Edge, lalu klik ikon "Install" di bilah alamat. Mempeng muncul sebagai app di desktop/Start menu dan berjalan tanpa internet setelahnya.
+2. Chrome/Edge: buka alamatnya lalu klik ikon "Install" di bilah alamat. Safari (macOS Sonoma ke atas): menu File → Add to Dock. Mempeng muncul sebagai app di desktop/Start menu dan berjalan tanpa internet setelahnya.
 
 Bedanya dengan versi HP:
 - Data tersimpan di browser laptop itu saja (IndexedDB), tetap tanpa akun dan tanpa server.

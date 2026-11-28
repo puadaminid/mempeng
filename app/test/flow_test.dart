@@ -129,11 +129,21 @@ void main() {
 
     expect(find.byType(NavigationBar), findsNothing);
     expect(find.text('Satu titik fokus'), findsOneWidget);
-    expect(find.text('Belum ada prioritas hari ini'), findsOneWidget); // Hari ini
-    expect(find.text('Pilah'), findsNothing);
-    expect(find.textContaining('Inbox kosong'), findsOneWidget); // Inbox
-    expect(find.text('Satu hal yang diperbaiki besok'), findsOneWidget); // Refleksi
-    expect(find.text('Teori di balik setiap fitur'), findsOneWidget); // Metode
+    expect(find.text('Belum ada prioritas hari ini'), findsOneWidget); // tasks
+    expect(find.textContaining('Inbox kosong'), findsOneWidget); // tasks
+    expect(find.text('Pomodoro'), findsOneWidget); // timer on the main page
+    expect(find.text('25:00'), findsOneWidget);
+    expect(find.text('Satu hal yang diperbaiki besok'), findsOneWidget); // side tab
+
+    // Starting focus keeps the main page; the timer runs inline.
+    await tester.tap(find.text('Mulai fokus'));
+    await settleIo(tester);
+    expect(find.text('Hentikan sesi'), findsOneWidget);
+    expect(find.text('Jeda'), findsOneWidget);
+    expect(find.text('Catat tugas…'), findsOneWidget); // still on main page
+    await tester.tap(find.text('Hentikan sesi'));
+    await settleIo(tester);
+    expect(find.text('Mulai fokus'), findsOneWidget);
 
     // Capturing in the inbox panel appears without changing tabs.
     await tester.enterText(find.byType(TextField).first, 'Siapkan slide rapat');

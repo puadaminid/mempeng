@@ -214,5 +214,26 @@
   "settingsBlockLaptop": "Di laptop, browser tidak bisa membisukan notifikasi app lain. Nyalakan mode fokus bawaan laptop (Focus Assist di Windows, Focus di Mac) saat sesi, atau pakai Mempeng di HP Android.",
   "settingsRemindersLaptop": "Pengingat pagi, malam, dan jika–maka hanya ada di versi HP. Di laptop, nada akhir sesi berbunyi selama jendela Mempeng terbuka.",
   "desktopTagline": "Satu titik fokus",
-  "settingsSoundNoteLaptop": "Biarkan jendela Mempeng terbuka (boleh di belakang) supaya nada terdengar tepat waktu."
+  "settingsSoundNoteLaptop": "Biarkan jendela Mempeng terbuka (boleh di belakang) supaya nada terdengar tepat waktu.",
+  "settingsDarkMode": "Mode gelap",
+  "focusPanelNext": "Berikutnya: {title}",
+  "@focusPanelNext": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "focusPanelFree": "Sesi bebas, tanpa tugas tertentu",
+  "focusStart": "Mulai fokus",
+  "floatOpen": "Mengambang",
+  "floatHint": "Timer kecil yang selalu di atas app lain. Kamu bisa terus bekerja di laptop.",
+  "floatUnsupported": "Browser ini belum mendukung jendela mengambang. Coba Safari atau Chrome terbaru.",
+  "floatPaused": "dijeda",
+  "floatBreak": "jeda",
+  "floatDone": "selesai",
+  "focusStopSession": "Hentikan sesi",
+  "sideReflection": "Refleksi",
+  "sideMethods": "Metode",
+  "tasksTitle": "Catatan tugas"
 }

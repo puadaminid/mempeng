@@ -24,7 +24,11 @@ final _yesterdayNoteProvider = FutureProvider<String?>((ref) async {
 });
 
 class TodayScreen extends ConsumerWidget {
-  const TodayScreen({super.key});
+  const TodayScreen({super.key, this.compact = false});
+
+  /// Laptop layout: the Pomodoro panel next to it owns the start button and
+  /// the header owns settings, so they are left out here.
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,12 +55,13 @@ class TodayScreen extends ConsumerWidget {
               Row(
                 children: [
                   Expanded(child: Text(l.tabToday, style: t.headlineMedium)),
-                  IconButton(
-                    tooltip: l.settingsTitle,
-                    icon: const Icon(Icons.tune),
-                    onPressed: () =>
-                        Navigator.of(context).push(SettingsScreen.route()),
-                  ),
+                  if (!compact)
+                    IconButton(
+                      tooltip: l.settingsTitle,
+                      icon: const Icon(Icons.tune),
+                      onPressed: () =>
+                          Navigator.of(context).push(SettingsScreen.route()),
+                    ),
                 ],
               ),
               Text('$date · ${l.todayChosen(top.length)}', style: t.bodySmall),
@@ -111,7 +116,7 @@ class TodayScreen extends ConsumerWidget {
               const SizedBox(height: 8),
               if (top.isEmpty)
                 FilledButton(onPressed: pick, child: Text(l.todayPick))
-              else if (next != null)
+              else if (next != null && !compact)
                 FilledButton(
                   onPressed: () async {
                     await maybeShowIntro(context, ref, MethodIds.pomodoro);

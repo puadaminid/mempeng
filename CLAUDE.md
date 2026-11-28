@@ -44,5 +44,5 @@ flutter analyze
 dart run build_runner build --delete-conflicting-outputs   # setelah mengubah tabel drift
 ```
 Catatan teknis: Flutter 3.50 memakai `package:material_ui/material_ui.dart` (bukan `package:flutter/material.dart`). Delegasi lokalisasi diambil dari `GlobalMaterialLocalizations.delegates` milik material_ui.
-Versi laptop: `flutter build web --release --no-web-resources-cdn` (butuh `web/sqlite3.wasm` dan `web/drift_worker.js`). Lebar ≥ 1100 px memakai `DesktopHome` (semua fitur satu halaman).
+Versi laptop: `flutter build web --release --no-web-resources-cdn` (butuh `web/sqlite3.wasm` dan `web/drift_worker.js`). Lebar ≥ 1100 px memakai `DesktopHome`: tugas kiri, `FocusPanel` (Pomodoro) tengah, Refleksi/Metode kanan. Timer mengambang: `lib/services/floating_timer_web.dart` (canvas → video Picture-in-Picture, tick dari Web Worker).
 Status fitur dan langkah berikutnya: `app/README.md`.

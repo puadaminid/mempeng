@@ -867,6 +867,90 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Biarkan jendela Mempeng terbuka (boleh di belakang) supaya nada terdengar tepat waktu.'**
   String get settingsSoundNoteLaptop;
+
+  /// No description provided for @settingsDarkMode.
+  ///
+  /// In id, this message translates to:
+  /// **'Mode gelap'**
+  String get settingsDarkMode;
+
+  /// No description provided for @focusPanelNext.
+  ///
+  /// In id, this message translates to:
+  /// **'Berikutnya: {title}'**
+  String focusPanelNext(String title);
+
+  /// No description provided for @focusPanelFree.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesi bebas, tanpa tugas tertentu'**
+  String get focusPanelFree;
+
+  /// No description provided for @focusStart.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai fokus'**
+  String get focusStart;
+
+  /// No description provided for @floatOpen.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengambang'**
+  String get floatOpen;
+
+  /// No description provided for @floatHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Timer kecil yang selalu di atas app lain. Kamu bisa terus bekerja di laptop.'**
+  String get floatHint;
+
+  /// No description provided for @floatUnsupported.
+  ///
+  /// In id, this message translates to:
+  /// **'Browser ini belum mendukung jendela mengambang. Coba Safari atau Chrome terbaru.'**
+  String get floatUnsupported;
+
+  /// No description provided for @floatPaused.
+  ///
+  /// In id, this message translates to:
+  /// **'dijeda'**
+  String get floatPaused;
+
+  /// No description provided for @floatBreak.
+  ///
+  /// In id, this message translates to:
+  /// **'jeda'**
+  String get floatBreak;
+
+  /// No description provided for @floatDone.
+  ///
+  /// In id, this message translates to:
+  /// **'selesai'**
+  String get floatDone;
+
+  /// No description provided for @focusStopSession.
+  ///
+  /// In id, this message translates to:
+  /// **'Hentikan sesi'**
+  String get focusStopSession;
+
+  /// No description provided for @sideReflection.
+  ///
+  /// In id, this message translates to:
+  /// **'Refleksi'**
+  String get sideReflection;
+
+  /// No description provided for @sideMethods.
+  ///
+  /// In id, this message translates to:
+  /// **'Metode'**
+  String get sideMethods;
+
+  /// No description provided for @tasksTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan tugas'**
+  String get tasksTitle;
 }
 
 class _AppLocalizationsDelegate
