@@ -1,0 +1,218 @@
+{
+  "@@locale": "id",
+  "appName": "Mempeng",
+  "tabToday": "Hari ini",
+  "tabInbox": "Inbox",
+  "tabReflection": "Refleksi",
+  "tabMethods": "Metode",
+  "todayChosen": "{count} dari 3 dipilih",
+  "@todayChosen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayEmptyTitle": "Belum ada prioritas hari ini",
+  "todayEmptyBody": "Pilih maksimal 3 tugas yang paling berdampak. Sisanya bisa menunggu.",
+  "todayPick": "Pilih 20% teratas",
+  "todayPickMore": "Pilih 1 tugas lagi",
+  "todayFocusProgress": "{done} dari {target} menit fokus",
+  "@todayFocusProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "todayStartFocus": "Mulai fokus: {title}",
+  "@todayStartFocus": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAllDone": "Semua prioritas selesai. Saatnya refleksi.",
+  "todayYesterdayNote": "Catatan kemarin: {note}",
+  "@todayYesterdayNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "tagFrog": "frog",
+  "tagTop": "20%",
+  "ifLabel": "Jika",
+  "thenLabel": "maka aku",
+  "pickTitle": "Pilih 20% teratas",
+  "pickSubtitle": "Mana yang paling berdampak? Maksimal 3. Tandai satu sebagai frog.",
+  "pickEmpty": "Inbox kosong. Catat dulu tugasmu di Inbox.",
+  "pickLimit": "Sudah 3 tugas. Lepas satu dulu kalau mau mengganti.",
+  "pickDone": "Selesai",
+  "frogToggle": "Jadikan frog",
+  "planTitle": "Rencana tugas",
+  "planOutcome": "Hasil akhirnya apa?",
+  "planOutcomeHint": "Misal: Bab 3 terkirim ke dosen",
+  "planIf": "Jika… (waktu atau tempat)",
+  "planIfHint": "Misal: jam 08.00 di meja kerja",
+  "planThen": "maka aku… (langkah pertama)",
+  "planThenHint": "Misal: buka file bab 3",
+  "planRemind": "Ingatkan aku jam",
+  "planRemindNone": "Tanpa pengingat",
+  "planSave": "Simpan rencana",
+  "planRemove": "Kembalikan ke Inbox",
+  "planOutcomeRequired": "Isi hasil akhirnya dulu, supaya jelas kapan tugas ini selesai.",
+  "inboxTitle": "Inbox",
+  "inboxCount": "{count} tugas",
+  "@inboxCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxAddHint": "Catat tugas…",
+  "inboxEmpty": "Inbox kosong. Catat semua yang ada di kepala di sini.",
+  "inboxSort": "Pilah dengan Eisenhower Matrix",
+  "inboxDeleted": "Tugas dihapus",
+  "undo": "Urungkan",
+  "matrixTitle": "Pilah",
+  "matrixSubtitle": "Taruh tugas ini di kotak yang paling pas",
+  "matrixDone": "Semua tugas sudah dipilah.",
+  "matrixSkip": "Lewati",
+  "qDoNow": "Penting · Mendesak",
+  "qDoNowHint": "Kerjakan hari ini",
+  "qSchedule": "Penting · Tidak mendesak",
+  "qScheduleHint": "Jadwalkan",
+  "qDelegate": "Mendesak · Tidak penting",
+  "qDelegateHint": "Persingkat atau delegasikan",
+  "qDrop": "Tidak keduanya",
+  "qDropHint": "Hapus atau nanti",
+  "focusPause": "Jeda",
+  "focusResume": "Lanjutkan",
+  "focusEmergency": "Buka darurat",
+  "focusCapture": "Catat ke inbox",
+  "focusCaptured": "Masuk ke inbox",
+  "focusAutoHide": "Hilang sendiri setelah 5 detik",
+  "focusBlocked": "Notifikasi dibisukan",
+  "focusDoneTitle": "Sesi selesai",
+  "focusDoneBody": "{min} menit fokus tercatat.",
+  "@focusDoneBody": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "focusStartBreak": "Mulai jeda {min} menit",
+  "@focusStartBreak": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "focusMarkTaskDone": "Tugas ini sudah selesai",
+  "focusStop": "Cukup dulu",
+  "breakSkip": "Lewati jeda",
+  "breakDoneTitle": "Jeda selesai",
+  "breakNext": "Mulai sesi berikutnya",
+  "notifFocusEndTitle": "Sesi fokus selesai",
+  "notifFocusEndBody": "Waktunya jeda sebentar.",
+  "notifBreakEndTitle": "Jeda selesai",
+  "notifBreakEndBody": "Siap mulai sesi berikutnya?",
+  "notifMorningTitle": "Pilih 20% teratas hari ini",
+  "notifMorningBody": "2 menit saja: pilih maksimal 3 tugas dan satu frog.",
+  "notifEveningTitle": "Refleksi 2 menit",
+  "notifEveningBody": "Lihat apa yang selesai hari ini dan satu hal untuk besok.",
+  "notifIfThenTitle": "Waktunya: {action}",
+  "@notifIfThenTitle": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "reflectionTitle": "Refleksi",
+  "reflectionSubtitle": "2 menit, lalu selesai",
+  "reflectionTopDone": "Tugas prioritas selesai",
+  "reflectionFocusMin": "Menit fokus",
+  "reflectionTarget": "Target {target} · {done} dari {started} sesi tuntas",
+  "@reflectionTarget": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "done": {
+        "type": "int"
+      },
+      "started": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectionImprove": "Satu hal yang diperbaiki besok",
+  "reflectionImproveHint": "Misal: taruh HP di kamar lain saat sesi pertama",
+  "reflectionSave": "Simpan",
+  "reflectionSaved": "Tersimpan. Sampai besok.",
+  "reflectionLocal": "Angka ini hanya tersimpan di perangkat ini.",
+  "methodsTitle": "Metode",
+  "methodsSubtitle": "Teori di balik setiap fitur",
+  "evidenceStrong": "riset kuat",
+  "evidenceModerate": "riset sedang",
+  "evidencePractice": "teruji praktik",
+  "methodWhat": "Apa itu?",
+  "methodHow": "Cara pakai di Mempeng",
+  "methodOrigin": "Asal-usul",
+  "methodResearch": "Dukungan riset",
+  "methodSources": "Sumber",
+  "methodReadMore": "Baca selengkapnya",
+  "methodGotIt": "Mengerti",
+  "methodHonesty": "Label riset kuat dipakai hanya bila ada banyak eksperimen pendukung. Metode teruji praktik adalah cara kerja yang banyak dipakai, tetapi belum banyak diuji langsung.",
+  "settingsTitle": "Pengaturan",
+  "settingsTimer": "Timer fokus",
+  "settingsFocusMin": "Durasi fokus",
+  "settingsBreakMin": "Durasi jeda",
+  "minutes": "{min} menit",
+  "@minutes": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSound": "Nada akhir sesi",
+  "toneBell": "Lonceng lembut",
+  "toneWood": "Ketukan kayu",
+  "toneVibrate": "Getar saja",
+  "settingsSoundNoteIos": "Di iPhone, nada tidak berbunyi saat mode senyap; hanya getar.",
+  "settingsReminders": "Pengingat",
+  "settingsMorning": "Pengingat pagi",
+  "settingsEvening": "Pengingat refleksi malam",
+  "off": "Mati",
+  "settingsBlock": "Mode Blokir Distraksi",
+  "settingsBlockToggle": "Bisukan notifikasi saat fokus",
+  "settingsBlockPermission": "Mempeng butuh izin akses Jangan Ganggu",
+  "settingsBlockGrant": "Beri izin",
+  "settingsBlockGranted": "Izin sudah diberikan",
+  "settingsBlockAndroidNote": "Hanya alarm Mempeng yang tetap berbunyi. Pengaturan Jangan Ganggu kamu dikembalikan saat sesi selesai atau saat Buka darurat.",
+  "settingsBlockIos": "Mode Blokir untuk iPhone menyusul di pembaruan berikutnya, setelah izin Screen Time dari Apple disetujui. Timer, tugas, dan nada sudah bisa dipakai.",
+  "settingsPrivacy": "Semua data tersimpan di perangkat ini saja. Tanpa akun, tanpa server, tanpa pelacakan.",
+  "introTitle": "Kenalan dulu: {name}",
+  "@introTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBlockLaptop": "Di laptop, browser tidak bisa membisukan notifikasi app lain. Nyalakan mode fokus bawaan laptop (Focus Assist di Windows, Focus di Mac) saat sesi, atau pakai Mempeng di HP Android.",
+  "settingsRemindersLaptop": "Pengingat pagi, malam, dan jika–maka hanya ada di versi HP. Di laptop, nada akhir sesi berbunyi selama jendela Mempeng terbuka.",
+  "desktopTagline": "Satu titik fokus",
+  "settingsSoundNoteLaptop": "Biarkan jendela Mempeng terbuka (boleh di belakang) supaya nada terdengar tepat waktu."
+}

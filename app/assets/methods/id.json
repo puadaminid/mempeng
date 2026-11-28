@@ -1,0 +1,123 @@
+[
+  {
+    "id": "implementation-intentions",
+    "name": "Implementation Intentions",
+    "evidence": "strong",
+    "summary": "Rencana \"jika X, maka aku Y\" membuat niat lebih mungkin benar-benar dijalankan.",
+    "what": "Alih-alih niat umum seperti \"aku akan mengerjakan skripsi\", kamu menentukan situasi pemicunya dan langkah pertamanya: \"jika jam 08.00 aku duduk di meja, maka aku membuka file bab 3\". Saat situasinya datang, tindakan terasa otomatis dan tidak perlu diputuskan lagi.",
+    "how": "Saat merencanakan tugas prioritas, isi kolom Jika dan Maka. Kalau kamu memberi jam, Mempeng mengirim pengingat tepat saat itu.",
+    "origin": "Dicetuskan psikolog Peter Gollwitzer pada akhir 1990-an.",
+    "research": "Riset kuat. Puluhan eksperimen dan meta-analisis menunjukkan efek yang cukup besar dalam membantu orang memulai tindakan yang sudah diniatkan.",
+    "sources": ["Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist.", "Gollwitzer, P. M. & Sheeran, P. (2006). Meta-analisis implementation intentions. Advances in Experimental Social Psychology."]
+  },
+  {
+    "id": "goal-setting",
+    "name": "Goal Setting",
+    "evidence": "strong",
+    "summary": "Tujuan yang jelas dan spesifik menghasilkan kinerja lebih baik daripada \"lakukan sebaik mungkin\".",
+    "what": "Tugas yang hasil akhirnya jelas lebih mudah dikerjakan dan diselesaikan. \"Kerjakan skripsi\" kabur; \"Bab 3 terkirim ke dosen\" jelas kapan selesainya.",
+    "how": "Setiap tugas prioritas diminta mengisi \"Hasil akhirnya apa?\".",
+    "origin": "Teori goal setting dikembangkan Edwin Locke dan Gary Latham sejak 1960-an.",
+    "research": "Riset kuat, salah satu temuan paling konsisten di psikologi kerja.",
+    "sources": ["Locke, E. A. & Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation. American Psychologist."]
+  },
+  {
+    "id": "self-monitoring",
+    "name": "Self-monitoring",
+    "evidence": "strong",
+    "summary": "Mencatat perilaku sendiri membantu mengubahnya.",
+    "what": "Melihat angka nyata (berapa tugas selesai, berapa menit fokus) membuat kamu sadar pola sendiri dan lebih mudah memperbaikinya sedikit demi sedikit.",
+    "how": "Refleksi malam 2 menit: Mempeng menghitung tugas selesai dan menit fokus, kamu menulis satu hal yang akan diperbaiki besok. Catatan itu muncul lagi besok pagi.",
+    "origin": "Teknik lama dalam psikologi perilaku; dipakai luas dalam program perubahan kebiasaan.",
+    "research": "Riset kuat, terutama bila dikaitkan dengan tujuan pribadi.",
+    "sources": ["Harkin, B. dkk. (2016). Does monitoring goal progress promote goal attainment? Psychological Bulletin."]
+  },
+  {
+    "id": "task-switching",
+    "name": "Task Switching",
+    "evidence": "strong",
+    "summary": "Berpindah-pindah tugas menurunkan kecepatan dan ketelitian.",
+    "what": "Setiap kali berpindah tugas, otak butuh waktu untuk \"memuat ulang\" konteks. Biaya kecil ini menumpuk sepanjang hari.",
+    "how": "Satu sesi fokus untuk satu tugas. Ide atau tugas baru yang muncul saat fokus cukup dicatat ke Inbox, lalu dipilah nanti.",
+    "origin": "Diteliti psikologi kognitif sejak 1990-an (Rogers & Monsell, 1995 dan lainnya).",
+    "research": "Riset kuat dari eksperimen laboratorium.",
+    "sources": ["Monsell, S. (2003). Task switching. Trends in Cognitive Sciences."]
+  },
+  {
+    "id": "notifications",
+    "name": "Gangguan notifikasi",
+    "evidence": "moderate",
+    "summary": "Notifikasi yang masuk, bahkan tanpa dibuka, mengganggu tugas yang butuh perhatian.",
+    "what": "Bunyi atau getar notifikasi menarik sebagian perhatian ke HP walau kamu tidak membukanya. Mode Blokir Distraksi membisukan notifikasi selama sesi fokus.",
+    "how": "Saat sesi fokus berjalan, Mode Blokir aktif otomatis. Buka darurat selalu tersedia.",
+    "origin": "Studi Stothart, Mitchum & Yehnert (2015). Studi lain tentang \"HP di dekat kita\" (Ward dkk., 2017) hasil replikasinya campuran.",
+    "research": "Riset sedang. Efek notifikasi cukup konsisten, tetapi ukurannya bervariasi.",
+    "sources": ["Stothart, C., Mitchum, A. & Yehnert, C. (2015). The attentional cost of receiving a cell phone notification. Journal of Experimental Psychology: Human Perception and Performance."]
+  },
+  {
+    "id": "breaks",
+    "name": "Istirahat terjadwal",
+    "evidence": "moderate",
+    "summary": "Jeda singkat yang teratur membantu menjaga energi dan perhatian.",
+    "what": "Bekerja terus tanpa jeda membuat perhatian menurun. Jeda pendek yang direncanakan membantu kamu kembali dengan lebih segar.",
+    "how": "Setelah sesi fokus selesai, Mempeng menawarkan jeda (5 menit, bisa diatur) dan memberi nada pelan saat jeda habis.",
+    "origin": "Topik riset ergonomi dan psikologi kerja.",
+    "research": "Riset sedang. Manfaat jeda mikro terlihat untuk energi dan kelelahan; efek pada kinerja lebih kecil.",
+    "sources": ["Albulescu, P. dkk. (2022). \"Give me a break!\" Meta-analisis jeda mikro. PLOS ONE."]
+  },
+  {
+    "id": "pomodoro",
+    "name": "Pomodoro Technique",
+    "evidence": "practice",
+    "summary": "Kerja fokus 25 menit, lalu jeda 5 menit.",
+    "what": "Pekerjaan dipecah menjadi blok waktu pendek. Blok yang jelas ujungnya membuat tugas berat terasa lebih mudah dimulai.",
+    "how": "Timer fokus dengan durasi yang bisa kamu atur (bawaan 25/5). Selama sesi, layar hanya menampilkan timer besar.",
+    "origin": "Dibuat Francesco Cirillo pada akhir 1980-an saat kuliah. Namanya dari timer dapur berbentuk tomat (pomodoro dalam bahasa Italia).",
+    "research": "Teruji praktik. Banyak dipakai, tetapi studi ilmiah yang menguji Pomodoro secara langsung masih sedikit. Dasarnya sejalan dengan riset jeda terjadwal dan task switching.",
+    "sources": ["Cirillo, F. The Pomodoro Technique (buku)."]
+  },
+  {
+    "id": "pareto",
+    "name": "Pareto Principle (80/20)",
+    "evidence": "practice",
+    "summary": "Sebagian kecil tugas biasanya menghasilkan sebagian besar hasil.",
+    "what": "Tidak semua tugas sama nilainya. Dengan memilih sedikit tugas yang paling berdampak, kamu tidak sekadar sibuk.",
+    "how": "Setiap pagi kamu memilih maksimal 3 tugas \"20% teratas\". Batas ini sengaja dibuat ketat.",
+    "origin": "Berangkat dari pengamatan ekonom Vilfredo Pareto tentang distribusi kekayaan di Italia (akhir 1800-an). Joseph Juran kemudian mempopulerkannya sebagai \"prinsip Pareto\" di dunia manajemen.",
+    "research": "Teruji praktik (heuristik). Pola ketimpangan seperti ini memang sering terlihat, tetapi rasio 80/20 bukan angka pasti.",
+    "sources": ["Juran, J. M. Quality Control Handbook."]
+  },
+  {
+    "id": "eisenhower",
+    "name": "Eisenhower Matrix",
+    "evidence": "practice",
+    "summary": "Pisahkan yang penting dari yang sekadar mendesak.",
+    "what": "Tugas dipilah ke 4 kotak: penting dan mendesak (kerjakan), penting tapi tidak mendesak (jadwalkan), mendesak tapi tidak penting (persingkat atau delegasikan), dan tidak keduanya (hapus).",
+    "how": "Di Inbox, ketuk \"Pilah dengan Eisenhower Matrix\". Tugas yang penting menjadi kandidat 20% teratas.",
+    "origin": "Diambil dari ucapan Presiden AS Dwight D. Eisenhower (1954) tentang masalah yang penting dan yang mendesak. Dipopulerkan sebagai matriks oleh Stephen Covey dalam The 7 Habits of Highly Effective People (1989).",
+    "research": "Teruji praktik (heuristik). Didukung riset \"mere urgency effect\": orang cenderung memilih tugas yang terasa mendesak walau hasilnya lebih kecil.",
+    "sources": ["Zhu, M., Yang, Y. & Hsee, C. K. (2018). The mere urgency effect. Journal of Consumer Research.", "Covey, S. R. (1989). The 7 Habits of Highly Effective People."]
+  },
+  {
+    "id": "eat-the-frog",
+    "name": "Eat the Frog",
+    "evidence": "practice",
+    "summary": "Kerjakan tugas paling berat dan paling penting lebih dulu.",
+    "what": "Tugas yang paling kamu hindari biasanya yang paling penting. Mengerjakannya di awal hari, sebelum energi terpakai hal lain, membuat sisa hari terasa lebih ringan.",
+    "how": "Dari 3 tugas prioritas, tandai satu sebagai frog. Frog selalu muncul paling atas dan sesi fokus pertama dimulai darinya.",
+    "origin": "Dipopulerkan Brian Tracy lewat buku Eat That Frog! (2001). Kutipan tentang makan katak hidup di pagi hari sering dikaitkan ke Mark Twain, tetapi sumber aslinya tidak pasti.",
+    "research": "Teruji praktik (heuristik). Belum ada studi langsung, tetapi sejalan dengan riset tentang menunda-nunda dan implementation intentions.",
+    "sources": ["Tracy, B. (2001). Eat That Frog!"]
+  },
+  {
+    "id": "gtd",
+    "name": "Getting Things Done (capture)",
+    "evidence": "practice",
+    "summary": "Catat semua tugas di satu tempat supaya pikiran tidak perlu mengingatnya.",
+    "what": "Tugas yang hanya diingat-ingat terus mengganggu pikiran. Mencatatnya ke satu inbox membuat kepala lebih lega untuk fokus.",
+    "how": "Inbox untuk mencatat cepat. Bisa diisi juga di tengah sesi fokus tanpa menghentikan timer.",
+    "origin": "Bagian dari metode Getting Things Done karya David Allen (2001).",
+    "research": "Teruji praktik. Ada riset pendukung bahwa membuat rencana untuk tugas yang belum selesai mengurangi pikiran yang mengganggu (Masicampo & Baumeister, 2011).",
+    "sources": ["Allen, D. (2001). Getting Things Done.", "Masicampo, E. J. & Baumeister, R. F. (2011). Journal of Personality and Social Psychology."]
+  }
+]

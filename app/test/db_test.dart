@@ -1,0 +1,95 @@
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mempeng/data/db.dart';
+import 'package:mempeng/domain/rules.dart';
+
+void main() {
+  late AppDatabase db;
+  const day = '2026-11-28';
+
+  setUpAll(() => driftRuntimeOptions.dontWarnAboutMultipleDatabases = true);
+  setUp(() => db = AppDatabase(NativeDatabase.memory()));
+  tearDown(() => db.close());
+
+  test('a fourth top task is refused', () async {
+    final ids = [for (var i = 0; i < 4; i++) await db.addTask('t$i')];
+    for (final id in ids.take(3)) {
+      await db.pickTop(id, day);
+    }
+    expect(() => db.pickTop(ids[3], day), throwsA(isA<TopLimitReached>()));
+    expect((await db.topFor(day)).length, maxTopPerDay);
+  });
+
+  test('only one frog per day', () async {
+    final a = await db.addTask('a');
+    final b = await db.addTask('b');
+    await db.pickTop(a, day);
+    await db.pickTop(b, day);
+    await db.setFrog(a, day, true);
+    await db.setFrog(b, day, true);
+    final top = await db.topFor(day);
+    expect(top.where((t) => t.isFrog).map((t) => t.id), [b]);
+  });
+
+  test('unfinished priorities go back to the inbox the next day', () async {
+    final a = await db.addTask('a');
+    final b = await db.addTask('b');
+    await db.pickTop(a, day);
+    await db.pickTop(b, day);
+    await db.setFrog(a, day, true);
+    await db.setDone(b, true);
+    await db.rollover('2026-11-29');
+    final ta = await db.taskById(a);
+    final tb = await db.taskById(b);
+    expect(ta!.topDate, isNull);
+    expect(ta.isFrog, isFalse);
+    expect(tb!.topDate, day, reason: 'done tasks keep their history');
+    expect((await db.watchInbox().first).map((t) => t.id), [a]);
+  });
+
+  test('plan fields are trimmed and blanks become null', () async {
+    final a = await db.addTask('  Revisi bab 3  ');
+    await db.savePlan(
+      a,
+      outcome: ' Bab 3 terkirim ',
+      ifWhen: '  ',
+      thenAction: 'buka file',
+    );
+    final t = await db.taskById(a);
+    expect(t!.title, 'Revisi bab 3');
+    expect(t.outcome, 'Bab 3 terkirim');
+    expect(t.ifWhen, isNull);
+    expect(t.thenAction, 'buka file');
+  });
+
+  test('sessions and reflection', () async {
+    final start = DateTime(2026, 11, 28, 8);
+    final s1 = await db.startSession(
+      plannedMin: 25,
+      breakMin: 5,
+      startedAt: start,
+    );
+    final s2 = await db.startSession(
+      plannedMin: 25,
+      breakMin: 5,
+      startedAt: start.add(const Duration(hours: 1)),
+    );
+    await db.endSession(s1, completed: true);
+    await db.endSession(s2, completed: false, emergency: true);
+    final sessions = await db.watchSessionsOn(day).first;
+    expect(sessions.length, 2);
+    expect(sessions.where((s) => s.emergencyUnlock).length, 1);
+
+    final m = DailyMetrics.compute(
+      topDoneFlags: const [true],
+      sessions: sessions.map(
+        (s) => SessionLike(plannedMin: s.plannedMin, completed: s.completed),
+      ),
+    );
+    await db.saveReflection(day, m, '  taruh HP di kamar lain ');
+    await db.saveReflection(day, m, 'versi kedua');
+    expect((await db.reflectionFor(day))!.improveNote, 'versi kedua');
+    expect((await db.lastReflectionBefore('2026-11-29'))!.focusMin, 25);
+  });
+}

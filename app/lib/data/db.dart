@@ -1,0 +1,279 @@
+import 'package:drift/drift.dart';
+import 'package:drift_flutter/drift_flutter.dart';
+
+import '../core/dates.dart';
+import '../domain/rules.dart';
+
+part 'db.g.dart';
+
+/// A task. `topDate` set means it is one of that day's top-3 (Pareto).
+/// `important`/`urgent` null means not yet sorted in the Eisenhower Matrix.
+class Tasks extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get title => text()();
+  TextColumn get outcome => text().nullable()();
+  TextColumn get status => text().withDefault(const Constant('open'))();
+  BoolColumn get important => boolean().nullable()();
+  BoolColumn get urgent => boolean().nullable()();
+  TextColumn get topDate => text().nullable()();
+  BoolColumn get isFrog => boolean().withDefault(const Constant(false))();
+  TextColumn get ifWhen => text().nullable()();
+  TextColumn get thenAction => text().nullable()();
+  DateTimeColumn get remindAt => dateTime().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get doneAt => dateTime().nullable()();
+}
+
+class FocusSessions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get taskId => integer().nullable()();
+  IntColumn get plannedMin => integer()();
+  IntColumn get breakMin => integer()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get endedAt => dateTime().nullable()();
+  BoolColumn get completed => boolean().withDefault(const Constant(false))();
+  BoolColumn get emergencyUnlock =>
+      boolean().withDefault(const Constant(false))();
+}
+
+class Reflections extends Table {
+  TextColumn get date => text()();
+  IntColumn get topDone => integer()();
+  IntColumn get topChosen => integer()();
+  IntColumn get focusMin => integer()();
+  IntColumn get sessionsDone => integer()();
+  IntColumn get sessionsStarted => integer()();
+  TextColumn get improveNote => text().withDefault(const Constant(''))();
+  DateTimeColumn get savedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {date};
+}
+
+class TopLimitReached implements Exception {
+  const TopLimitReached();
+}
+
+@DriftDatabase(tables: [Tasks, FocusSessions, Reflections])
+class AppDatabase extends _$AppDatabase {
+  AppDatabase([QueryExecutor? executor])
+    : super(
+        executor ??
+            driftDatabase(
+              name: 'mempeng',
+              // Laptop (web/PWA) version: SQLite compiled to WebAssembly,
+              // stored in the browser on this computer only.
+              web: DriftWebOptions(
+                sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+                driftWorker: Uri.parse('drift_worker.js'),
+              ),
+            ),
+      );
+
+  @override
+  int get schemaVersion => 1;
+
+  // ---------- tasks ----------
+
+  /// Open tasks not picked for today.
+  Stream<List<Task>> watchInbox() {
+    return (select(tasks)
+          ..where((t) => t.status.equals('open') & t.topDate.isNull())
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
+        .watch();
+  }
+
+  /// Today's top tasks, frog first.
+  Stream<List<Task>> watchTop(String day) {
+    return (select(tasks)
+          ..where(
+            (t) => t.topDate.equals(day) & t.status.isNotValue('archived'),
+          )
+          ..orderBy([
+            (t) => OrderingTerm.desc(t.isFrog),
+            (t) => OrderingTerm.asc(t.id),
+          ]))
+        .watch();
+  }
+
+  Future<List<Task>> topFor(String day) =>
+      (select(tasks)..where(
+            (t) => t.topDate.equals(day) & t.status.isNotValue('archived'),
+          ))
+          .get();
+
+  Future<Task?> taskById(int id) =>
+      (select(tasks)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  Future<int> addTask(String title, {DateTime? now}) {
+    return into(tasks).insert(
+      TasksCompanion.insert(
+        title: title.trim(),
+        createdAt: now ?? DateTime.now(),
+      ),
+    );
+  }
+
+  Future<void> sortTask(
+    int id, {
+    required bool important,
+    required bool urgent,
+  }) {
+    return (update(tasks)..where((t) => t.id.equals(id))).write(
+      TasksCompanion(important: Value(important), urgent: Value(urgent)),
+    );
+  }
+
+  /// Picks a task as one of today's top tasks. Throws [TopLimitReached]
+  /// when the day already has [maxTopPerDay] tasks.
+  Future<void> pickTop(int id, String day) async {
+    await transaction(() async {
+      final current = await topFor(day);
+      if (current.any((t) => t.id == id)) return;
+      if (!canAddTop(current.length)) throw const TopLimitReached();
+      await (update(tasks)..where((t) => t.id.equals(id))).write(
+        TasksCompanion(topDate: Value(day)),
+      );
+    });
+  }
+
+  /// Returns a task to the inbox.
+  Future<void> unpickTop(int id) {
+    return (update(tasks)..where((t) => t.id.equals(id))).write(
+      const TasksCompanion(topDate: Value(null), isFrog: Value(false)),
+    );
+  }
+
+  /// Marks one top task as the day's frog; at most one frog per day.
+  Future<void> setFrog(int id, String day, bool value) async {
+    await transaction(() async {
+      if (value) {
+        await (update(tasks)..where((t) => t.topDate.equals(day))).write(
+          const TasksCompanion(isFrog: Value(false)),
+        );
+      }
+      await (update(tasks)..where((t) => t.id.equals(id))).write(
+        TasksCompanion(isFrog: Value(value)),
+      );
+    });
+  }
+
+  Future<void> savePlan(
+    int id, {
+    String? outcome,
+    String? ifWhen,
+    String? thenAction,
+    DateTime? remindAt,
+  }) {
+    String? clean(String? s) =>
+        (s == null || s.trim().isEmpty) ? null : s.trim();
+    return (update(tasks)..where((t) => t.id.equals(id))).write(
+      TasksCompanion(
+        outcome: Value(clean(outcome)),
+        ifWhen: Value(clean(ifWhen)),
+        thenAction: Value(clean(thenAction)),
+        remindAt: Value(remindAt),
+      ),
+    );
+  }
+
+  Future<void> setDone(int id, bool done, {DateTime? now}) {
+    return (update(tasks)..where((t) => t.id.equals(id))).write(
+      TasksCompanion(
+        status: Value(done ? 'done' : 'open'),
+        doneAt: Value(done ? (now ?? DateTime.now()) : null),
+      ),
+    );
+  }
+
+  Future<void> deleteTask(int id) =>
+      (delete(tasks)..where((t) => t.id.equals(id))).go();
+
+  /// Unfinished top tasks from earlier days go back to the inbox; they do
+  /// not automatically become priorities again.
+  Future<int> rollover(String today) {
+    return (update(tasks)..where(
+          (t) =>
+              t.status.equals('open') &
+              t.topDate.isNotNull() &
+              t.topDate.isSmallerThanValue(today),
+        ))
+        .write(
+          const TasksCompanion(topDate: Value(null), isFrog: Value(false)),
+        );
+  }
+
+  // ---------- sessions ----------
+
+  Future<int> startSession({
+    int? taskId,
+    required int plannedMin,
+    required int breakMin,
+    required DateTime startedAt,
+  }) {
+    return into(focusSessions).insert(
+      FocusSessionsCompanion.insert(
+        taskId: Value(taskId),
+        plannedMin: plannedMin,
+        breakMin: breakMin,
+        startedAt: startedAt,
+      ),
+    );
+  }
+
+  Future<void> endSession(
+    int id, {
+    required bool completed,
+    bool emergency = false,
+    DateTime? at,
+  }) {
+    return (update(focusSessions)..where((s) => s.id.equals(id))).write(
+      FocusSessionsCompanion(
+        endedAt: Value(at ?? DateTime.now()),
+        completed: Value(completed),
+        emergencyUnlock: Value(emergency),
+      ),
+    );
+  }
+
+  Stream<List<FocusSession>> watchSessionsOn(String day) {
+    final start = DateTime.parse(day);
+    final end = start.add(const Duration(days: 1));
+    return (select(focusSessions)..where(
+          (s) =>
+              s.startedAt.isBiggerOrEqualValue(start) &
+              s.startedAt.isSmallerThanValue(end),
+        ))
+        .watch();
+  }
+
+  // ---------- reflections ----------
+
+  Future<Reflection?> reflectionFor(String day) =>
+      (select(reflections)..where((r) => r.date.equals(day))).getSingleOrNull();
+
+  Future<void> saveReflection(String day, DailyMetrics m, String note) {
+    return into(reflections).insertOnConflictUpdate(
+      ReflectionsCompanion.insert(
+        date: day,
+        topDone: m.topDone,
+        topChosen: m.topChosen,
+        focusMin: m.focusMinutes,
+        sessionsDone: m.sessionsDone,
+        sessionsStarted: m.sessionsStarted,
+        improveNote: Value(note.trim()),
+        savedAt: DateTime.now(),
+      ),
+    );
+  }
+
+  /// The most recent "improve tomorrow" note before [day].
+  Future<Reflection?> lastReflectionBefore(String day) =>
+      (select(reflections)
+            ..where((r) => r.date.isSmallerThanValue(day))
+            ..orderBy([(r) => OrderingTerm.desc(r.date)])
+            ..limit(1))
+          .getSingleOrNull();
+
+  String today() => dayKey(DateTime.now());
+}

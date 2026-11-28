@@ -1,0 +1,21 @@
+# Log Keputusan
+
+Tambahkan entri baru di atas. Format: tanggal · keputusan · alasan singkat.
+
+| Tanggal | Keputusan | Alasan |
+| --- | --- | --- |
+| 2026-11-28 | Tambah versi laptop sebagai web app yang bisa di-install (PWA); di layar lebar semua fitur tampil dalam satu halaman | Memasang di iOS sulit; laptop cukup pakai Chrome/Edge, satu kode Flutter yang sama |
+| 2026-11-28 | Versi laptop: data di IndexedDB browser, nada berbunyi selama jendela terbuka, tanpa Mode Blokir | Browser tidak bisa membisukan app lain atau menjadwalkan alarm |
+| 2026-11-28 | Mitigasi: timer dihitung dari jam mulai; iOS rilis awal tanpa Mode Blokir; Jangan Ganggu dipulihkan otomatis | Risiko timer mati di latar belakang, entitlement Apple, DND tertinggal aktif |
+| 2026-11-28 | Nada akhir sesi pelan (lonceng/kayu/getar), diulang sekali setelah 30 detik | Tidak mengagetkan; tetap terdengar saat blokir (aliran alarm) |
+| 2026-11-28 | Layar Pomodoro hanya timer besar; kontrol muncul 5 detik saat layar disentuh | Satu hal utama per layar; Buka darurat tetap satu sentuhan |
+| 2026-11-28 | Pustaka metode di dalam app (tab Metode, ikon ⓘ, kartu kenalan); nama metode asing tidak diterjemahkan | Sasaran: semua orang yang ingin fokus; terjemahan terdengar aneh |
+| 2026-11-28 | Tugas prioritas yang belum selesai kembali ke Inbox esok hari | Prioritas dipilih ulang setiap pagi |
+| 2026-11-28 | Stack app: Riverpod, drift (SQLite), flutter_local_notifications, MethodChannel ke Kotlin | Teruji, mudah diuji, tanpa server |
+| 2026-11-28 | Desain hitam-putih, netral, minimalis; logo titik fokus | Selaras dengan tujuan app: mengurangi distraksi |
+| 2026-11-28 | Batas waktu layar diatur pengguna; tombol Buka Darurat selalu ada | Pengguna tetap memegang kendali; keamanan saat darurat |
+| 2026-11-28 | Pengguna memilih app yang notifikasinya dikecualikan dari blokir | Pesan penting (keluarga, kerja) tidak terlewat |
+| 2026-11-28 | Data lokal saja, tanpa akun/login | Privasi data waktu layar; MVP lebih sederhana |
+| 2026-11-28 | Gratis | — |
+| 2026-11-28 | Android dan iOS sejak rilis pertama; Flutter + modul native | Satu kode UI, fitur blokir butuh API native |
+| 2026-11-27 | Nama aplikasi: Mempeng | — |
