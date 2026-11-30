@@ -86,8 +86,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
       int min,
       int max,
       int step,
-      ValueChanged<int> set,
-    ) => Container(
+      ValueChanged<int> set, {
+      String Function(int)? format,
+    }) => Container(
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: MpColors.of(context).border)),
       ),
@@ -101,7 +102,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
           SizedBox(
             width: 80,
             child: Text(
-              l.minutes(value),
+              (format ?? l.minutes)(value),
               textAlign: TextAlign.center,
               style: t.bodyLarge,
             ),
@@ -136,6 +137,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
               ctrl.setFocusMin,
             ),
             stepper(l.settingsBreakMin, s.breakMin, 3, 15, 1, ctrl.setBreakMin),
+            stepper(
+              l.settingsRounds,
+              s.rounds,
+              1,
+              maxRounds,
+              1,
+              ctrl.setRounds,
+              format: l.roundsCount,
+            ),
 
             header(l.settingsSound),
             RadioGroup<ChimeTone>(

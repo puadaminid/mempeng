@@ -70,10 +70,14 @@ final methodsProvider = FutureProvider<List<Method>>((ref) async {
 
 // ---------------- settings ----------------
 
+/// Upper bound for the session-count picker.
+const maxRounds = 8;
+
 class AppSettings {
   const AppSettings({
     this.focusMin = 25,
     this.breakMin = 5,
+    this.rounds = 1,
     this.tone = ChimeTone.bell,
     this.morningMinute,
     this.eveningMinute,
@@ -84,6 +88,9 @@ class AppSettings {
 
   final int focusMin;
   final int breakMin;
+
+  /// Pomodoro sessions run back to back (focus + break each).
+  final int rounds;
   final ChimeTone tone;
   final int? morningMinute;
   final int? eveningMinute;
@@ -96,6 +103,7 @@ class AppSettings {
   AppSettings copyWith({
     int? focusMin,
     int? breakMin,
+    int? rounds,
     ChimeTone? tone,
     int? Function()? morningMinute,
     int? Function()? eveningMinute,
@@ -105,6 +113,7 @@ class AppSettings {
   }) => AppSettings(
     focusMin: focusMin ?? this.focusMin,
     breakMin: breakMin ?? this.breakMin,
+    rounds: rounds ?? this.rounds,
     tone: tone ?? this.tone,
     morningMinute: morningMinute != null ? morningMinute() : this.morningMinute,
     eveningMinute: eveningMinute != null ? eveningMinute() : this.eveningMinute,
@@ -123,6 +132,7 @@ class SettingsController extends Notifier<AppSettings> {
     return AppSettings(
       focusMin: p.getInt('focusMin') ?? 25,
       breakMin: p.getInt('breakMin') ?? 5,
+      rounds: (p.getInt('rounds') ?? 1).clamp(1, maxRounds),
       tone: ChimeTone.values.asNameMap()[p.getString('tone')] ?? ChimeTone.bell,
       morningMinute: p.getInt('morningMinute'),
       eveningMinute: p.getInt('eveningMinute'),
@@ -140,6 +150,11 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setBreakMin(int v) async {
     state = state.copyWith(breakMin: v);
     await _p.setInt('breakMin', v);
+  }
+
+  Future<void> setRounds(int v) async {
+    state = state.copyWith(rounds: v);
+    await _p.setInt('rounds', v);
   }
 
   Future<void> setTone(ChimeTone v) async {
