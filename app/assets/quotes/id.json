@@ -1,18 +1,122 @@
 [
-  {"text": "Fokus berarti berani berkata tidak.", "by": "Steve Jobs (1997)"},
-  {"text": "Hal yang penting jarang mendesak, dan hal yang mendesak jarang penting.", "by": "Dwight D. Eisenhower (1954)"},
-  {"text": "Bukan waktu kita yang sedikit, tetapi kita banyak membuangnya.", "by": "Seneca, On the Shortness of Life"},
-  {"text": "Bukan karena sesuatu itu sulit kita tidak berani; karena kita tidak berani, sesuatu menjadi sulit.", "by": "Seneca"},
-  {"text": "Kita lebih sering menderita dalam bayangan daripada dalam kenyataan.", "by": "Seneca"},
-  {"text": "Kita adalah apa yang kita lakukan berulang kali. Maka keunggulan bukanlah tindakan, melainkan kebiasaan.", "by": "Will Durant, merangkum Aristoteles"},
-  {"text": "Mulailah dari tempatmu berada. Gunakan apa yang kamu punya. Lakukan apa yang kamu bisa.", "by": "Arthur Ashe"},
-  {"text": "Hidup itu seperti naik sepeda. Untuk menjaga keseimbangan, kamu harus terus bergerak.", "by": "Albert Einstein (1930)"},
-  {"text": "Jangan menghitung hari, buatlah hari-hari itu berarti.", "by": "Muhammad Ali"},
-  {"text": "Disiplin adalah jembatan antara tujuan dan pencapaian.", "by": "Jim Rohn"},
-  {"text": "Satu-satunya cara melakukan pekerjaan hebat adalah mencintai apa yang kamu kerjakan.", "by": "Steve Jobs (2005)"},
-  {"text": "Barang siapa bersungguh-sungguh, ia akan berhasil.", "by": "Pepatah Arab (man jadda wajada)"},
-  {"text": "Waktu itu seperti pedang; jika kamu tidak memotongnya, ia yang memotongmu.", "by": "Pepatah Arab"},
-  {"text": "Sedikit demi sedikit, lama-lama menjadi bukit.", "by": "Peribahasa Indonesia"},
-  {"text": "Berakit-rakit ke hulu, berenang-renang ke tepian. Bersakit-sakit dahulu, bersenang-senang kemudian.", "by": "Peribahasa Indonesia"},
-  {"text": "Pendidikan adalah senjata paling ampuh untuk mengubah dunia.", "by": "Nelson Mandela"}
+  {
+    "text": "Fokus berarti berani berkata tidak.",
+    "by": "Steve Jobs, pendiri Apple (WWDC 1997)"
+  },
+  {
+    "text": "Satu-satunya cara melakukan pekerjaan hebat adalah mencintai apa yang kamu kerjakan.",
+    "by": "Steve Jobs, pendiri Apple (pidato Stanford 2005)"
+  },
+  {
+    "text": "Tetaplah lapar, tetaplah bodoh.",
+    "by": "Steve Jobs, pendiri Apple (pidato Stanford 2005)"
+  },
+  {
+    "text": "Seniman sejati menyelesaikan karyanya.",
+    "by": "Steve Jobs, kepada tim Macintosh (1983)"
+  },
+  {
+    "text": "Kami keras kepala soal visi, dan luwes soal detail.",
+    "by": "Jeff Bezos, pendiri Amazon (rapat pemegang saham 2011)"
+  },
+  {
+    "text": "Semuanya soal jangka panjang.",
+    "by": "Jeff Bezos, pendiri Amazon (surat pemegang saham 1997)"
+  },
+  {
+    "text": "Jika sesuatu cukup penting, kerjakan, meskipun peluangnya tidak berpihak padamu.",
+    "by": "Elon Musk, CEO Tesla dan SpaceX (wawancara 60 Minutes, 2014)"
+  },
+  {
+    "text": "Jangan jadi orang yang serba tahu, jadilah orang yang mau terus belajar.",
+    "by": "Satya Nadella, CEO Microsoft (Hit Refresh, 2017)"
+  },
+  {
+    "text": "Hari ini berat, besok lebih berat, tetapi lusa akan indah.",
+    "by": "Jack Ma, pendiri Alibaba"
+  },
+  {
+    "text": "Sukses itu 99 persen kegagalan.",
+    "by": "Soichiro Honda, pendiri Honda"
+  },
+  {
+    "text": "Hanya yang waspada yang bertahan.",
+    "by": "Andy Grove, CEO Intel (Only the Paranoid Survive, 1996)"
+  },
+  {
+    "text": "Jangan berhenti. Jangan pernah berpikir untuk berhenti sampai kamu tiba.",
+    "by": "Phil Knight, pendiri Nike (Shoe Dog, 2016)"
+  },
+  {
+    "text": "Risiko terbesar adalah tidak mengambil risiko apa pun.",
+    "by": "Mark Zuckerberg, pendiri Facebook (2011)"
+  },
+  {
+    "text": "Hal yang penting jarang mendesak, dan hal yang mendesak jarang penting.",
+    "by": "Dwight D. Eisenhower (pidato 1954)"
+  },
+  {
+    "text": "Bukan waktu kita yang sedikit, tetapi kita banyak membuangnya.",
+    "by": "Seneca, filsuf Stoa (On the Shortness of Life)"
+  },
+  {
+    "text": "Bukan karena sesuatu itu sulit kita tidak berani; karena kita tidak berani, sesuatu menjadi sulit.",
+    "by": "Seneca, filsuf Stoa (Surat 104)"
+  },
+  {
+    "text": "Kita lebih sering menderita dalam bayangan daripada dalam kenyataan.",
+    "by": "Seneca, filsuf Stoa (Surat 13)"
+  },
+  {
+    "text": "Kita adalah apa yang kita lakukan berulang kali. Maka keunggulan bukanlah tindakan, melainkan kebiasaan.",
+    "by": "Will Durant, merangkum Aristoteles (1926)"
+  },
+  {
+    "text": "Saat fajar, ketika malas bangun, katakan pada dirimu: aku bangun untuk bekerja sebagai manusia.",
+    "by": "Marcus Aurelius, kaisar dan filsuf Stoa (Meditations 5.1)"
+  },
+  {
+    "text": "Penghalang tindakan justru memajukan tindakan. Apa yang menghalangi jalan, menjadi jalan.",
+    "by": "Marcus Aurelius, kaisar dan filsuf Stoa (Meditations 5.20)"
+  },
+  {
+    "text": "Tidak ada hal besar yang tercipta seketika.",
+    "by": "Epictetus, filsuf Stoa (Discourses 1.15)"
+  },
+  {
+    "text": "Perjalanan seribu mil dimulai dari satu langkah.",
+    "by": "Laozi, filsuf Tiongkok (Tao Te Ching 64)"
+  },
+  {
+    "text": "Siapa yang punya alasan untuk hidup, sanggup menanggung hampir segala cara.",
+    "by": "Friedrich Nietzsche, filsuf (Twilight of the Idols, 1889)"
+  },
+  {
+    "text": "Permulaan adalah bagian terpenting dari sebuah pekerjaan.",
+    "by": "Plato, filsuf Yunani (Republik)"
+  },
+  {
+    "text": "Waktu yang hilang tidak akan pernah ditemukan kembali.",
+    "by": "Benjamin Franklin, penemu dan negarawan (Poor Richard's Almanack, 1748)"
+  },
+  {
+    "text": "Dikerjakan dengan baik lebih baik daripada diucapkan dengan baik.",
+    "by": "Benjamin Franklin, penemu dan negarawan (Poor Richard's Almanack, 1737)"
+  },
+  {
+    "text": "Jenius itu satu persen inspirasi dan sembilan puluh sembilan persen keringat.",
+    "by": "Thomas Edison, penemu"
+  },
+  {
+    "text": "Tidak ada yang perlu ditakuti dalam hidup, yang ada hanyalah untuk dipahami.",
+    "by": "Marie Curie, ilmuwan peraih dua Nobel"
+  },
+  {
+    "text": "Hidup itu seperti naik sepeda. Untuk menjaga keseimbangan, kamu harus terus bergerak.",
+    "by": "Albert Einstein, fisikawan (surat kepada putranya, 1930)"
+  },
+  {
+    "text": "Jika aku melihat lebih jauh, itu karena aku berdiri di atas bahu para raksasa.",
+    "by": "Isaac Newton, ilmuwan (surat kepada Robert Hooke, 1675)"
+  }
 ]

@@ -212,7 +212,8 @@ final quotesProvider = FutureProvider<List<Quote>>((ref) async {
       .toList();
 });
 
-/// A different quote each day; the arrow shows the next one.
+/// A new quote every 30 minutes (same slot = same quote on every device);
+/// the arrow skips ahead.
 class QuoteCard extends ConsumerStatefulWidget {
   const QuoteCard({super.key});
 
@@ -221,7 +222,29 @@ class QuoteCard extends ConsumerStatefulWidget {
 }
 
 class _QuoteCardState extends ConsumerState<QuoteCard> {
+  static const _every = Duration(minutes: 30);
   int _offset = 0;
+  Timer? _timer;
+
+  int get _slot =>
+      DateTime.now().millisecondsSinceEpoch ~/ _every.inMilliseconds;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(minutes: 1), (_) {
+      final slot = _slot;
+      if (slot != _shownSlot && mounted) setState(() {});
+    });
+  }
+
+  int? _shownSlot;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -229,10 +252,8 @@ class _QuoteCardState extends ConsumerState<QuoteCard> {
     final t = Theme.of(context).textTheme;
     final quotes = ref.watch(quotesProvider).value ?? const <Quote>[];
     if (quotes.isEmpty) return const SizedBox.shrink();
-    final day = DateTime.parse(ref.watch(todayProvider))
-        .difference(DateTime(2026))
-        .inDays;
-    final q = quotes[(day + _offset) % quotes.length];
+    _shownSlot = _slot;
+    final q = quotes[(_shownSlot! + _offset) % quotes.length];
     return Padding(
       padding: const EdgeInsets.fromLTRB(32, 16, 16, 16),
       child: Column(
