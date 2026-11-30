@@ -238,6 +238,31 @@ class AppLocalizationsId extends AppLocalizations {
   String get breakNext => 'Mulai sesi berikutnya';
 
   @override
+  String get settingsRounds => 'Jumlah sesi';
+
+  @override
+  String roundsCount(int n) {
+    return '$n sesi';
+  }
+
+  @override
+  String get roundsHint =>
+      'Fokus dan jeda berganti sendiri sampai semua sesi selesai.';
+
+  @override
+  String focusRoundOf(int round, int total) {
+    return 'Sesi $round dari $total';
+  }
+
+  @override
+  String get seriesDoneTitle => 'Semua sesi selesai';
+
+  @override
+  String seriesDoneBody(int n) {
+    return '$n sesi fokus tuntas.';
+  }
+
+  @override
   String get notifFocusEndTitle => 'Sesi fokus selesai';
 
   @override

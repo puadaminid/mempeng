@@ -39,6 +39,7 @@ Butuh Flutter 3.50 (Dart 3.14) atau lebih baru. Teks UI ada di `lib/l10n/app_id.
 | Timer fokus: layar hitam, hanya timer besar; kontrol muncul 5 detik saat disentuh | Pomodoro Technique | Selesai |
 | Nada akhir sesi pelan (lonceng/kayu/getar), diulang sekali setelah 30 detik | Istirahat terjadwal | Selesai |
 | Jeda, sesi berikutnya, tandai tugas selesai | Pomodoro Technique | Selesai |
+| Jumlah sesi (1–8): fokus dan jeda berganti otomatis sampai semua sesi selesai; atur di kartu Pomodoro atau Pengaturan | Pomodoro Technique, istirahat terjadwal | Selesai |
 | Refleksi malam + metrik harian; catatan muncul lagi besok pagi | Self-monitoring | Selesai |
 | Pustaka metode (tab Metode, ikon ⓘ, kartu kenalan saat fitur pertama dipakai) | semua | Selesai |
 | Pengingat pagi dan malam | Implementation Intentions, Self-monitoring | Selesai |

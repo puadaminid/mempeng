@@ -89,7 +89,7 @@ class _FocusPanelState extends ConsumerState<FocusPanel> {
       FocusPhase.focus => (
         formatClock(s!.clock.remaining(now)),
         s.taskTitle,
-        s.clock.isPaused ? l.floatPaused : null,
+        _withRound(s, l, s.clock.isPaused ? l.floatPaused : null),
       ),
       FocusPhase.focusDone => (
         '00:00',
@@ -99,9 +99,13 @@ class _FocusPanelState extends ConsumerState<FocusPanel> {
       FocusPhase.breakTime => (
         formatClock(s!.clock.remaining(now)),
         s.taskTitle,
-        l.floatBreak,
+        _withRound(s, l, l.floatBreak),
       ),
-      FocusPhase.breakDone => ('00:00', s!.taskTitle, l.breakDoneTitle),
+      FocusPhase.breakDone => (
+        '00:00',
+        s!.isSeries ? l.seriesDoneBody(s.rounds) : s.taskTitle,
+        s.isSeries ? l.seriesDoneTitle : l.breakDoneTitle,
+      ),
     };
     final dim = s?.clock.isPaused == true || s == null;
 
@@ -115,12 +119,21 @@ class _FocusPanelState extends ConsumerState<FocusPanel> {
         );
     final buttons = <Widget>[
       if (s == null) ...[
+        _RoundsPicker(
+          value: settings.rounds,
+          onChanged: ref.read(settingsProvider.notifier).setRounds,
+        ),
+        const SizedBox(height: 8),
         FilledButton(onPressed: () => _start(next), child: Text(l.focusStart)),
-        if (floating.supported && !widget.compact)
+        if (!widget.compact)
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-              l.floatHint,
+              settings.rounds > 1
+                  ? l.roundsHint
+                  : floating.supported
+                  ? l.floatHint
+                  : '',
               textAlign: TextAlign.center,
               style: t.bodySmall,
             ),
@@ -202,7 +215,10 @@ class _FocusPanelState extends ConsumerState<FocusPanel> {
         ],
         TextButton(onPressed: ctrl.finish, child: Text(l.focusStop)),
       ] else if (s.phase == FocusPhase.breakTime) ...[
-        OutlinedButton(onPressed: ctrl.skipBreak, child: Text(l.breakSkip)),
+        OutlinedButton(
+          onPressed: () => ctrl.skipBreak(l),
+          child: Text(l.breakSkip),
+        ),
       ] else ...[
         FilledButton(onPressed: () => ctrl.next(l), child: Text(l.breakNext)),
         TextButton(onPressed: ctrl.finish, child: Text(l.focusStop)),
@@ -276,6 +292,53 @@ class _FocusPanelState extends ConsumerState<FocusPanel> {
   }
 }
 
+/// "Sesi 1 dari 3 · jeda" while a series runs; [status] alone otherwise.
+String? _withRound(FocusState s, AppLocalizations l, String? status) {
+  if (!s.isSeries) return status;
+  final round = l.focusRoundOf(s.round, s.rounds);
+  return status == null ? round : '$round · $status';
+}
+
+/// Session count before starting: "− 2 sesi +". One session keeps the
+/// classic flow (you start the break yourself); more run on their own.
+class _RoundsPicker extends StatelessWidget {
+  const _RoundsPicker({required this.value, required this.onChanged});
+
+  final int value;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = Theme.of(context).textTheme;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton(
+          tooltip: '-1',
+          visualDensity: VisualDensity.compact,
+          onPressed: value > 1 ? () => onChanged(value - 1) : null,
+          icon: const Icon(Icons.remove, size: 18),
+        ),
+        SizedBox(
+          width: 72,
+          child: Text(
+            l.roundsCount(value),
+            textAlign: TextAlign.center,
+            style: t.bodyMedium,
+          ),
+        ),
+        IconButton(
+          tooltip: '+1',
+          visualDensity: VisualDensity.compact,
+          onPressed: value < maxRounds ? () => onChanged(value + 1) : null,
+          icon: const Icon(Icons.add, size: 18),
+        ),
+      ],
+    );
+  }
+}
+
 /// The frame shown in the floating window, derived from the focus state.
 FloatingFrame floatingFrameFor(
   FocusState? s,
@@ -291,7 +354,7 @@ FloatingFrame floatingFrameFor(
     FocusPhase.focus => FloatingFrame(
       time: formatClock(s!.clock.remaining(now)),
       label: s.taskTitle,
-      status: s.clock.isPaused ? l.floatPaused : null,
+      status: _withRound(s, l, s.clock.isPaused ? l.floatPaused : null),
       paused: s.clock.isPaused,
     ),
     FocusPhase.focusDone => FloatingFrame(
@@ -301,12 +364,12 @@ FloatingFrame floatingFrameFor(
     ),
     FocusPhase.breakTime => FloatingFrame(
       time: formatClock(s!.clock.remaining(now)),
-      status: l.floatBreak,
+      status: _withRound(s, l, l.floatBreak),
       light: true,
     ),
     FocusPhase.breakDone => FloatingFrame(
       time: '00:00',
-      status: l.breakDoneTitle,
+      status: s!.isSeries ? l.seriesDoneTitle : l.breakDoneTitle,
       light: true,
     ),
   };

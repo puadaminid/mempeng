@@ -20,6 +20,8 @@ class FocusState {
     this.taskId,
     this.taskTitle,
     this.blocking = false,
+    this.round = 1,
+    this.rounds = 1,
   });
 
   final FocusPhase phase;
@@ -31,17 +33,34 @@ class FocusState {
   final String? taskTitle;
   final bool blocking;
 
-  FocusState copyWith({FocusPhase? phase, FocusClock? clock, bool? blocking}) =>
-      FocusState(
-        phase: phase ?? this.phase,
-        sessionId: sessionId,
-        clock: clock ?? this.clock,
-        focusMin: focusMin,
-        breakMin: breakMin,
-        taskId: taskId,
-        taskTitle: taskTitle,
-        blocking: blocking ?? this.blocking,
-      );
+  /// Which focus session of the series is running (1-based).
+  final int round;
+
+  /// How many focus + break sessions the user chose to run in a row.
+  final int rounds;
+
+  /// More than one session: focus and break follow each other on their own.
+  bool get isSeries => rounds > 1;
+  bool get isLastRound => round >= rounds;
+
+  FocusState copyWith({
+    FocusPhase? phase,
+    FocusClock? clock,
+    bool? blocking,
+    int? sessionId,
+    int? round,
+  }) => FocusState(
+    phase: phase ?? this.phase,
+    sessionId: sessionId ?? this.sessionId,
+    clock: clock ?? this.clock,
+    focusMin: focusMin,
+    breakMin: breakMin,
+    taskId: taskId,
+    taskTitle: taskTitle,
+    blocking: blocking ?? this.blocking,
+    round: round ?? this.round,
+    rounds: rounds,
+  );
 
   Map<String, Object?> toJson() => {
     'phase': phase.name,
@@ -52,6 +71,8 @@ class FocusState {
     'taskId': taskId,
     'taskTitle': taskTitle,
     'blocking': blocking,
+    'round': round,
+    'rounds': rounds,
   };
 
   static FocusState fromJson(Map<String, Object?> j) => FocusState(
@@ -63,10 +84,13 @@ class FocusState {
     taskId: j['taskId'] as int?,
     taskTitle: j['taskTitle'] as String?,
     blocking: (j['blocking'] as bool?) ?? false,
+    round: (j['round'] as int?) ?? 1,
+    rounds: (j['rounds'] as int?) ?? 1,
   );
 }
 
-/// Runs one Pomodoro cycle: focus → (done) → break → (done).
+/// Runs one Pomodoro cycle: focus → (done) → break → (done), or a series
+/// of N cycles where focus and break follow each other automatically.
 ///
 /// The active cycle is persisted with its start timestamp, so the app can
 /// be killed and reopened without losing or miscounting a session.
@@ -105,88 +129,169 @@ class FocusController extends Notifier<FocusState?> {
   Future<void> start(AppLocalizations l, {Task? task}) async {
     if (state != null) return;
     final settings = ref.read(settingsProvider);
-    final now = _now();
-    final id = await _db.startSession(
-      taskId: task?.id,
-      plannedMin: settings.focusMin,
-      breakMin: settings.breakMin,
-      startedAt: now,
-    );
-    final clock = FocusClock(
-      startedAt: now,
-      duration: Duration(minutes: settings.focusMin),
-    );
-    final endsAt = clock.endsAt(now);
-    await ref
-        .read(alertsProvider)
-        .scheduleFocusEnd(
-          endsAt,
-          settings.tone,
-          title: l.notifFocusEndTitle,
-          body: l.notifFocusEndBody,
-        );
-    var blocking = false;
-    if (settings.blockEnabled && await _blocker.hasPermission()) {
-      blocking = await _blocker.start(endsAt);
-    }
-    await _save(
+    final first = await _focusRound(
+      l,
       FocusState(
         phase: FocusPhase.focus,
-        sessionId: id,
-        clock: clock,
+        sessionId: 0,
+        clock: FocusClock(startedAt: _now(), duration: Duration.zero),
         focusMin: settings.focusMin,
         breakMin: settings.breakMin,
         taskId: task?.id,
         taskTitle: task?.title,
-        blocking: blocking,
+        rounds: settings.rounds,
       ),
+      at: _now(),
+      round: 1,
+    );
+    await _save(first);
+  }
+
+  /// Opens focus session [round] of [base]'s series, starting at [at]. [at]
+  /// can lie in the past when a series is caught up after the app slept;
+  /// alerts and blocking are then only set up if the session still runs.
+  Future<FocusState> _focusRound(
+    AppLocalizations l,
+    FocusState base, {
+    required DateTime at,
+    required int round,
+  }) async {
+    final settings = ref.read(settingsProvider);
+    final now = _now();
+    final id = await _db.startSession(
+      taskId: base.taskId,
+      plannedMin: base.focusMin,
+      breakMin: base.breakMin,
+      startedAt: at,
+    );
+    final clock = FocusClock(
+      startedAt: at,
+      duration: Duration(minutes: base.focusMin),
+    );
+    final endsAt = clock.endsAt(now);
+    var blocking = false;
+    if (endsAt.isAfter(now)) {
+      await _scheduleFocusEnd(
+        l,
+        endsAt,
+        breakMin: base.isSeries ? base.breakMin : null,
+      );
+      if (settings.blockEnabled && await _blocker.hasPermission()) {
+        blocking = await _blocker.start(endsAt);
+      }
+    }
+    return base.copyWith(
+      phase: FocusPhase.focus,
+      sessionId: id,
+      clock: clock,
+      blocking: blocking,
+      round: round,
     );
   }
 
+  /// In a series the break end is scheduled together with the focus end,
+  /// so a phone still rings when the app sleeps in the background.
+  Future<void> _scheduleFocusEnd(
+    AppLocalizations l,
+    DateTime endsAt, {
+    int? breakMin,
+  }) async {
+    final alerts = ref.read(alertsProvider);
+    final tone = ref.read(settingsProvider).tone;
+    await alerts.scheduleFocusEnd(
+      endsAt,
+      tone,
+      title: l.notifFocusEndTitle,
+      body: l.notifFocusEndBody,
+    );
+    if (breakMin != null) {
+      await alerts.scheduleBreakEnd(
+        endsAt.add(Duration(minutes: breakMin)),
+        tone,
+        title: l.notifBreakEndTitle,
+        body: l.notifBreakEndBody,
+      );
+    }
+  }
+
+  bool _ticking = false;
+
   /// Advances the phase when the clock has run out. Called every second by
-  /// the focus screen and on app resume.
+  /// the focus screen and on app resume. In a series, focus and break hand
+  /// over to each other on their own; after a long sleep it catches up
+  /// through every phase that ended meanwhile.
   Future<void> tick() async {
+    if (_ticking) return;
+    _ticking = true;
+    try {
+      for (var i = 0; i < 64; i++) {
+        if (!await _advance()) break;
+      }
+    } finally {
+      _ticking = false;
+    }
+  }
+
+  /// One phase step. Returns true if the phase changed.
+  Future<bool> _advance() async {
     final s = state;
-    if (s == null) return;
+    if (s == null) return false;
     final now = _now();
-    if (!s.clock.isFinished(now)) return;
+    if (!s.clock.isFinished(now)) return false;
     final l = _l;
-    final endedAt = s.clock.endsAt(s.clock.pausedAt ?? now);
+    final rawEnd = s.clock.endedAt;
+    final endedAt = rawEnd.isAfter(now) ? now : rawEnd;
     // Ring in the page only if the end just happened (not after reopening
     // the laptop hours later).
     final fresh = now.difference(endedAt) < const Duration(minutes: 2);
     final tone = ref.read(settingsProvider).tone;
+    final alerts = ref.read(alertsProvider);
     if (s.phase == FocusPhase.focus) {
       if (fresh && l != null) {
-        ref
-            .read(alertsProvider)
-            .ringPhaseEnd(
-              tone,
-              focus: true,
-              title: l.notifFocusEndTitle,
-              body: l.notifFocusEndBody,
-            );
+        alerts.ringPhaseEnd(
+          tone,
+          focus: true,
+          title: l.notifFocusEndTitle,
+          body: l.notifFocusEndBody,
+        );
       }
-      await _db.endSession(
-        s.sessionId,
-        completed: true,
-        at: endedAt.isAfter(now) ? now : endedAt,
-      );
+      await _db.endSession(s.sessionId, completed: true, at: endedAt);
       if (s.blocking) await _blocker.stop();
-      await _save(s.copyWith(phase: FocusPhase.focusDone, blocking: false));
-    } else if (s.phase == FocusPhase.breakTime) {
-      if (fresh && l != null) {
-        ref
-            .read(alertsProvider)
-            .ringPhaseEnd(
-              tone,
-              focus: false,
-              title: l.notifBreakEndTitle,
-              body: l.notifBreakEndBody,
-            );
+      if (s.isSeries && l != null) {
+        // Break follows on its own; no 30-second repeat needed.
+        await alerts.acknowledgeFocusEnd();
+        await _save(
+          s.copyWith(
+            phase: FocusPhase.breakTime,
+            clock: FocusClock(
+              startedAt: endedAt,
+              duration: Duration(minutes: s.breakMin),
+            ),
+            blocking: false,
+          ),
+        );
+      } else {
+        await _save(s.copyWith(phase: FocusPhase.focusDone, blocking: false));
       }
-      await _save(s.copyWith(phase: FocusPhase.breakDone));
+      return true;
     }
+    if (s.phase == FocusPhase.breakTime) {
+      if (fresh && l != null) {
+        alerts.ringPhaseEnd(
+          tone,
+          focus: false,
+          title: l.notifBreakEndTitle,
+          body: l.notifBreakEndBody,
+        );
+      }
+      if (s.isSeries && !s.isLastRound && l != null) {
+        await _save(await _focusRound(l, s, at: endedAt, round: s.round + 1));
+      } else {
+        await _save(s.copyWith(phase: FocusPhase.breakDone));
+      }
+      return true;
+    }
+    return false;
   }
 
   Future<void> pause() async {
@@ -205,11 +310,10 @@ class FocusController extends Notifier<FocusState?> {
     final tone = ref.read(settingsProvider).tone;
     final alerts = ref.read(alertsProvider);
     if (s.phase == FocusPhase.focus) {
-      await alerts.scheduleFocusEnd(
+      await _scheduleFocusEnd(
+        l,
         endsAt,
-        tone,
-        title: l.notifFocusEndTitle,
-        body: l.notifFocusEndBody,
+        breakMin: s.isSeries ? s.breakMin : null,
       );
       if (s.blocking) await _blocker.start(endsAt);
     } else if (s.phase == FocusPhase.breakTime) {
@@ -263,11 +367,16 @@ class FocusController extends Notifier<FocusState?> {
     await _save(s.copyWith(phase: FocusPhase.breakTime, clock: clock));
   }
 
-  Future<void> skipBreak() async {
+  /// In a series, skipping a break goes straight to the next focus session.
+  Future<void> skipBreak(AppLocalizations l) async {
     final s = state;
     if (s == null) return;
     await ref.read(alertsProvider).cancelSessionAlerts();
-    await _save(s.copyWith(phase: FocusPhase.breakDone));
+    if (s.isSeries && !s.isLastRound) {
+      await _save(await _focusRound(l, s, at: _now(), round: s.round + 1));
+    } else {
+      await _save(s.copyWith(phase: FocusPhase.breakDone));
+    }
   }
 
   Future<void> markTaskDone() async {

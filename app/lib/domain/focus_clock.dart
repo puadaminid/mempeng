@@ -31,6 +31,12 @@ class FocusClock {
 
   bool isFinished(DateTime now) => remaining(now) == Duration.zero;
 
+  /// When the timer ran (or will run) out, ignoring how late it is now.
+  /// Lets a series catch up from the real end times after the app slept.
+  DateTime get endedAt => isPaused
+      ? endsAt(pausedAt!)
+      : startedAt.add(duration + pausedTotal);
+
   /// When the timer will end if it keeps running from [now].
   DateTime endsAt(DateTime now) => now.add(remaining(now));
 

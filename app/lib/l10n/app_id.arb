@@ -122,6 +122,36 @@
   "breakSkip": "Lewati jeda",
   "breakDoneTitle": "Jeda selesai",
   "breakNext": "Mulai sesi berikutnya",
+  "settingsRounds": "Jumlah sesi",
+  "roundsCount": "{n} sesi",
+  "@roundsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "roundsHint": "Fokus dan jeda berganti sendiri sampai semua sesi selesai.",
+  "focusRoundOf": "Sesi {round} dari {total}",
+  "@focusRoundOf": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "seriesDoneTitle": "Semua sesi selesai",
+  "seriesDoneBody": "{n} sesi fokus tuntas.",
+  "@seriesDoneBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "notifFocusEndTitle": "Sesi fokus selesai",
   "notifFocusEndBody": "Waktunya jeda sebentar.",
   "notifBreakEndTitle": "Jeda selesai",

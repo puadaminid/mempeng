@@ -514,6 +514,42 @@ abstract class AppLocalizations {
   /// **'Mulai sesi berikutnya'**
   String get breakNext;
 
+  /// No description provided for @settingsRounds.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah sesi'**
+  String get settingsRounds;
+
+  /// No description provided for @roundsCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{n} sesi'**
+  String roundsCount(int n);
+
+  /// No description provided for @roundsHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Fokus dan jeda berganti sendiri sampai semua sesi selesai.'**
+  String get roundsHint;
+
+  /// No description provided for @focusRoundOf.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesi {round} dari {total}'**
+  String focusRoundOf(int round, int total);
+
+  /// No description provided for @seriesDoneTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua sesi selesai'**
+  String get seriesDoneTitle;
+
+  /// No description provided for @seriesDoneBody.
+  ///
+  /// In id, this message translates to:
+  /// **'{n} sesi fokus tuntas.'**
+  String seriesDoneBody(int n);
+
   /// No description provided for @notifFocusEndTitle.
   ///
   /// In id, this message translates to:

@@ -147,7 +147,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                   onEmergency: () =>
                       ref.read(focusProvider.notifier).emergencyUnlock(),
                   onSkipBreak: () =>
-                      ref.read(focusProvider.notifier).skipBreak(),
+                      ref.read(focusProvider.notifier).skipBreak(l),
                   onCapture: () => _capture(l),
                 ),
               ),
@@ -168,8 +168,8 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
             ),
             FocusPhase.breakDone => _EndView(
               fg: fg,
-              title: l.breakDoneTitle,
-              body: s.taskTitle ?? '',
+              title: s.isSeries ? l.seriesDoneTitle : l.breakDoneTitle,
+              body: s.isSeries ? l.seriesDoneBody(s.rounds) : s.taskTitle ?? '',
               primary: l.breakNext,
               onPrimary: () => ref.read(focusProvider.notifier).next(l),
               secondary: l.focusStop,
@@ -249,7 +249,11 @@ class _TimerView extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
-                  state.taskTitle ?? '',
+                  [
+                    if (state.isSeries)
+                      l.focusRoundOf(state.round, state.rounds),
+                    if (state.taskTitle != null) state.taskTitle!,
+                  ].join(' · '),
                   style: TextStyle(
                     color: fg.withValues(alpha: 0.7),
                     fontSize: 15,
