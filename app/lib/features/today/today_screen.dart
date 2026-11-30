@@ -12,6 +12,7 @@ import '../../widgets/common.dart';
 import '../methods/method.dart';
 import '../methods/methods_screen.dart';
 import '../settings/settings_screen.dart';
+import '../notes/note_tile.dart';
 import 'pick_top_screen.dart';
 import 'task_plan_sheet.dart';
 
@@ -145,53 +146,19 @@ class _TopRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final done = task.status == 'done';
-    return InkWell(
-      onTap: () => showTaskPlanSheet(context, task),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(color: MpColors.of(context).border),
-          ),
-        ),
-        child: Row(
-          children: [
-            Checkbox(
-              value: done,
-              onChanged: (v) =>
-                  ref.read(dbProvider).setDone(task.id, v ?? false),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    task.title,
-                    style: TextStyle(
-                      fontSize: 16,
-                      decoration: done ? TextDecoration.lineThrough : null,
-                      color: done ? MpColors.muted : null,
-                    ),
-                  ),
-                  if (task.outcome != null)
-                    Text(
-                      task.outcome!,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            if (task.isFrog)
-              GestureDetector(
-                onTap: () => openMethod(context, ref, MethodIds.eatTheFrog),
-                child: Pill('${l.tagFrog} ⓘ', filled: true),
-              )
-            else
-              Pill(l.tagTop),
-          ],
-        ),
+    return NoteTile(
+      task: task,
+      onPlan: () => showTaskPlanSheet(context, task),
+      leading: Checkbox(
+        value: done,
+        onChanged: (v) => ref.read(dbProvider).setDone(task.id, v ?? false),
       ),
+      trailing: task.isFrog
+          ? GestureDetector(
+              onTap: () => openMethod(context, ref, MethodIds.eatTheFrog),
+              child: Pill('${l.tagFrog} ⓘ', filled: true),
+            )
+          : null,
     );
   }
 }

@@ -1071,6 +1071,126 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Metode'**
   String get methodsButton;
+
+  /// No description provided for @noteDetailHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Sub judul (opsional)'**
+  String get noteDetailHint;
+
+  /// No description provided for @noteNoDetail.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada sub judul'**
+  String get noteNoDetail;
+
+  /// No description provided for @noteEdit.
+  ///
+  /// In id, this message translates to:
+  /// **'Edit catatan'**
+  String get noteEdit;
+
+  /// No description provided for @noteTitleLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Judul'**
+  String get noteTitleLabel;
+
+  /// No description provided for @noteDetailLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sub judul'**
+  String get noteDetailLabel;
+
+  /// No description provided for @noteSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan'**
+  String get noteSave;
+
+  /// No description provided for @noteCancel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batal'**
+  String get noteCancel;
+
+  /// No description provided for @notePlan.
+  ///
+  /// In id, this message translates to:
+  /// **'Rencana'**
+  String get notePlan;
+
+  /// No description provided for @noteCategory.
+  ///
+  /// In id, this message translates to:
+  /// **'Kategori'**
+  String get noteCategory;
+
+  /// No description provided for @catNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Kategori'**
+  String get catNone;
+
+  /// No description provided for @catClear.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa kategori'**
+  String get catClear;
+
+  /// No description provided for @catPriority.
+  ///
+  /// In id, this message translates to:
+  /// **'Prioritas'**
+  String get catPriority;
+
+  /// No description provided for @catScheduled.
+  ///
+  /// In id, this message translates to:
+  /// **'Dijadwalkan'**
+  String get catScheduled;
+
+  /// No description provided for @catDelegate.
+  ///
+  /// In id, this message translates to:
+  /// **'Delegasikan'**
+  String get catDelegate;
+
+  /// No description provided for @catLater.
+  ///
+  /// In id, this message translates to:
+  /// **'Nanti'**
+  String get catLater;
+
+  /// No description provided for @notePickDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih tanggal'**
+  String get notePickDate;
+
+  /// No description provided for @noteAddTime.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah jam'**
+  String get noteAddTime;
+
+  /// No description provided for @noteRemoveTime.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus jam'**
+  String get noteRemoveTime;
+
+  /// No description provided for @noteAddToCalendar.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah ke Google Kalender'**
+  String get noteAddToCalendar;
+
+  /// No description provided for @noteCalendarHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Google Kalender terbuka dengan acara terisi. Klik Simpan di sana; pengingatnya mengikuti notifikasi bawaan kalendermu.'**
+  String get noteCalendarHint;
 }
 
 class _AppLocalizationsDelegate

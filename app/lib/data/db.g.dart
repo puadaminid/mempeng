@@ -152,6 +152,41 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _detailMeta = const VerificationMeta('detail');
+  @override
+  late final GeneratedColumn<String> detail = GeneratedColumn<String>(
+    'detail',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduledAtMeta = const VerificationMeta(
+    'scheduledAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> scheduledAt = GeneratedColumn<DateTime>(
+    'scheduled_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduleHasTimeMeta = const VerificationMeta(
+    'scheduleHasTime',
+  );
+  @override
+  late final GeneratedColumn<bool> scheduleHasTime = GeneratedColumn<bool>(
+    'schedule_has_time',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("schedule_has_time" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -167,6 +202,9 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
     remindAt,
     createdAt,
     doneAt,
+    detail,
+    scheduledAt,
+    scheduleHasTime,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -259,6 +297,30 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
         doneAt.isAcceptableOrUnknown(data['done_at']!, _doneAtMeta),
       );
     }
+    if (data.containsKey('detail')) {
+      context.handle(
+        _detailMeta,
+        detail.isAcceptableOrUnknown(data['detail']!, _detailMeta),
+      );
+    }
+    if (data.containsKey('scheduled_at')) {
+      context.handle(
+        _scheduledAtMeta,
+        scheduledAt.isAcceptableOrUnknown(
+          data['scheduled_at']!,
+          _scheduledAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_has_time')) {
+      context.handle(
+        _scheduleHasTimeMeta,
+        scheduleHasTime.isAcceptableOrUnknown(
+          data['schedule_has_time']!,
+          _scheduleHasTimeMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -320,6 +382,18 @@ class $TasksTable extends Tasks with TableInfo<$TasksTable, Task> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}done_at'],
       ),
+      detail: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}detail'],
+      ),
+      scheduledAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}scheduled_at'],
+      ),
+      scheduleHasTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}schedule_has_time'],
+      )!,
     );
   }
 
@@ -343,6 +417,14 @@ class Task extends DataClass implements Insertable<Task> {
   final DateTime? remindAt;
   final DateTime createdAt;
   final DateTime? doneAt;
+
+  /// Sub title shown when the note is opened (schema v2).
+  final String? detail;
+
+  /// Date for a scheduled note (Eisenhower "schedule"). When
+  /// [scheduleHasTime] is false only the date part matters (schema v2).
+  final DateTime? scheduledAt;
+  final bool scheduleHasTime;
   const Task({
     required this.id,
     required this.title,
@@ -357,6 +439,9 @@ class Task extends DataClass implements Insertable<Task> {
     this.remindAt,
     required this.createdAt,
     this.doneAt,
+    this.detail,
+    this.scheduledAt,
+    required this.scheduleHasTime,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -390,6 +475,13 @@ class Task extends DataClass implements Insertable<Task> {
     if (!nullToAbsent || doneAt != null) {
       map['done_at'] = Variable<DateTime>(doneAt);
     }
+    if (!nullToAbsent || detail != null) {
+      map['detail'] = Variable<String>(detail);
+    }
+    if (!nullToAbsent || scheduledAt != null) {
+      map['scheduled_at'] = Variable<DateTime>(scheduledAt);
+    }
+    map['schedule_has_time'] = Variable<bool>(scheduleHasTime);
     return map;
   }
 
@@ -424,6 +516,13 @@ class Task extends DataClass implements Insertable<Task> {
       doneAt: doneAt == null && nullToAbsent
           ? const Value.absent()
           : Value(doneAt),
+      detail: detail == null && nullToAbsent
+          ? const Value.absent()
+          : Value(detail),
+      scheduledAt: scheduledAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduledAt),
+      scheduleHasTime: Value(scheduleHasTime),
     );
   }
 
@@ -446,6 +545,9 @@ class Task extends DataClass implements Insertable<Task> {
       remindAt: serializer.fromJson<DateTime?>(json['remindAt']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       doneAt: serializer.fromJson<DateTime?>(json['doneAt']),
+      detail: serializer.fromJson<String?>(json['detail']),
+      scheduledAt: serializer.fromJson<DateTime?>(json['scheduledAt']),
+      scheduleHasTime: serializer.fromJson<bool>(json['scheduleHasTime']),
     );
   }
   @override
@@ -465,6 +567,9 @@ class Task extends DataClass implements Insertable<Task> {
       'remindAt': serializer.toJson<DateTime?>(remindAt),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'doneAt': serializer.toJson<DateTime?>(doneAt),
+      'detail': serializer.toJson<String?>(detail),
+      'scheduledAt': serializer.toJson<DateTime?>(scheduledAt),
+      'scheduleHasTime': serializer.toJson<bool>(scheduleHasTime),
     };
   }
 
@@ -482,6 +587,9 @@ class Task extends DataClass implements Insertable<Task> {
     Value<DateTime?> remindAt = const Value.absent(),
     DateTime? createdAt,
     Value<DateTime?> doneAt = const Value.absent(),
+    Value<String?> detail = const Value.absent(),
+    Value<DateTime?> scheduledAt = const Value.absent(),
+    bool? scheduleHasTime,
   }) => Task(
     id: id ?? this.id,
     title: title ?? this.title,
@@ -496,6 +604,9 @@ class Task extends DataClass implements Insertable<Task> {
     remindAt: remindAt.present ? remindAt.value : this.remindAt,
     createdAt: createdAt ?? this.createdAt,
     doneAt: doneAt.present ? doneAt.value : this.doneAt,
+    detail: detail.present ? detail.value : this.detail,
+    scheduledAt: scheduledAt.present ? scheduledAt.value : this.scheduledAt,
+    scheduleHasTime: scheduleHasTime ?? this.scheduleHasTime,
   );
   Task copyWithCompanion(TasksCompanion data) {
     return Task(
@@ -514,6 +625,13 @@ class Task extends DataClass implements Insertable<Task> {
       remindAt: data.remindAt.present ? data.remindAt.value : this.remindAt,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       doneAt: data.doneAt.present ? data.doneAt.value : this.doneAt,
+      detail: data.detail.present ? data.detail.value : this.detail,
+      scheduledAt: data.scheduledAt.present
+          ? data.scheduledAt.value
+          : this.scheduledAt,
+      scheduleHasTime: data.scheduleHasTime.present
+          ? data.scheduleHasTime.value
+          : this.scheduleHasTime,
     );
   }
 
@@ -532,7 +650,10 @@ class Task extends DataClass implements Insertable<Task> {
           ..write('thenAction: $thenAction, ')
           ..write('remindAt: $remindAt, ')
           ..write('createdAt: $createdAt, ')
-          ..write('doneAt: $doneAt')
+          ..write('doneAt: $doneAt, ')
+          ..write('detail: $detail, ')
+          ..write('scheduledAt: $scheduledAt, ')
+          ..write('scheduleHasTime: $scheduleHasTime')
           ..write(')'))
         .toString();
   }
@@ -552,6 +673,9 @@ class Task extends DataClass implements Insertable<Task> {
     remindAt,
     createdAt,
     doneAt,
+    detail,
+    scheduledAt,
+    scheduleHasTime,
   );
   @override
   bool operator ==(Object other) =>
@@ -569,7 +693,10 @@ class Task extends DataClass implements Insertable<Task> {
           other.thenAction == this.thenAction &&
           other.remindAt == this.remindAt &&
           other.createdAt == this.createdAt &&
-          other.doneAt == this.doneAt);
+          other.doneAt == this.doneAt &&
+          other.detail == this.detail &&
+          other.scheduledAt == this.scheduledAt &&
+          other.scheduleHasTime == this.scheduleHasTime);
 }
 
 class TasksCompanion extends UpdateCompanion<Task> {
@@ -586,6 +713,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
   final Value<DateTime?> remindAt;
   final Value<DateTime> createdAt;
   final Value<DateTime?> doneAt;
+  final Value<String?> detail;
+  final Value<DateTime?> scheduledAt;
+  final Value<bool> scheduleHasTime;
   const TasksCompanion({
     this.id = const Value.absent(),
     this.title = const Value.absent(),
@@ -600,6 +730,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
     this.remindAt = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.doneAt = const Value.absent(),
+    this.detail = const Value.absent(),
+    this.scheduledAt = const Value.absent(),
+    this.scheduleHasTime = const Value.absent(),
   });
   TasksCompanion.insert({
     this.id = const Value.absent(),
@@ -615,6 +748,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
     this.remindAt = const Value.absent(),
     required DateTime createdAt,
     this.doneAt = const Value.absent(),
+    this.detail = const Value.absent(),
+    this.scheduledAt = const Value.absent(),
+    this.scheduleHasTime = const Value.absent(),
   }) : title = Value(title),
        createdAt = Value(createdAt);
   static Insertable<Task> custom({
@@ -631,6 +767,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
     Expression<DateTime>? remindAt,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? doneAt,
+    Expression<String>? detail,
+    Expression<DateTime>? scheduledAt,
+    Expression<bool>? scheduleHasTime,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -646,6 +785,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
       if (remindAt != null) 'remind_at': remindAt,
       if (createdAt != null) 'created_at': createdAt,
       if (doneAt != null) 'done_at': doneAt,
+      if (detail != null) 'detail': detail,
+      if (scheduledAt != null) 'scheduled_at': scheduledAt,
+      if (scheduleHasTime != null) 'schedule_has_time': scheduleHasTime,
     });
   }
 
@@ -663,6 +805,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
     Value<DateTime?>? remindAt,
     Value<DateTime>? createdAt,
     Value<DateTime?>? doneAt,
+    Value<String?>? detail,
+    Value<DateTime?>? scheduledAt,
+    Value<bool>? scheduleHasTime,
   }) {
     return TasksCompanion(
       id: id ?? this.id,
@@ -678,6 +823,9 @@ class TasksCompanion extends UpdateCompanion<Task> {
       remindAt: remindAt ?? this.remindAt,
       createdAt: createdAt ?? this.createdAt,
       doneAt: doneAt ?? this.doneAt,
+      detail: detail ?? this.detail,
+      scheduledAt: scheduledAt ?? this.scheduledAt,
+      scheduleHasTime: scheduleHasTime ?? this.scheduleHasTime,
     );
   }
 
@@ -723,6 +871,15 @@ class TasksCompanion extends UpdateCompanion<Task> {
     if (doneAt.present) {
       map['done_at'] = Variable<DateTime>(doneAt.value);
     }
+    if (detail.present) {
+      map['detail'] = Variable<String>(detail.value);
+    }
+    if (scheduledAt.present) {
+      map['scheduled_at'] = Variable<DateTime>(scheduledAt.value);
+    }
+    if (scheduleHasTime.present) {
+      map['schedule_has_time'] = Variable<bool>(scheduleHasTime.value);
+    }
     return map;
   }
 
@@ -741,7 +898,10 @@ class TasksCompanion extends UpdateCompanion<Task> {
           ..write('thenAction: $thenAction, ')
           ..write('remindAt: $remindAt, ')
           ..write('createdAt: $createdAt, ')
-          ..write('doneAt: $doneAt')
+          ..write('doneAt: $doneAt, ')
+          ..write('detail: $detail, ')
+          ..write('scheduledAt: $scheduledAt, ')
+          ..write('scheduleHasTime: $scheduleHasTime')
           ..write(')'))
         .toString();
   }
@@ -1817,6 +1977,9 @@ typedef $$TasksTableCreateCompanionBuilder = TasksCompanion Function({
   Value<DateTime?> remindAt,
   required DateTime createdAt,
   Value<DateTime?> doneAt,
+  Value<String?> detail,
+  Value<DateTime?> scheduledAt,
+  Value<bool> scheduleHasTime,
 });
 typedef $$TasksTableUpdateCompanionBuilder = TasksCompanion Function({
   Value<int> id,
@@ -1832,6 +1995,9 @@ typedef $$TasksTableUpdateCompanionBuilder = TasksCompanion Function({
   Value<DateTime?> remindAt,
   Value<DateTime> createdAt,
   Value<DateTime?> doneAt,
+  Value<String?> detail,
+  Value<DateTime?> scheduledAt,
+  Value<bool> scheduleHasTime,
 });
 
 class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
@@ -1904,6 +2070,21 @@ class $$TasksTableFilterComposer extends Composer<_$AppDatabase, $TasksTable> {
 
   ColumnFilters<DateTime> get doneAt => $composableBuilder(
     column: $table.doneAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get detail => $composableBuilder(
+    column: $table.detail,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get scheduledAt => $composableBuilder(
+    column: $table.scheduledAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get scheduleHasTime => $composableBuilder(
+    column: $table.scheduleHasTime,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -1981,6 +2162,21 @@ class $$TasksTableOrderingComposer
     column: $table.doneAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get detail => $composableBuilder(
+    column: $table.detail,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get scheduledAt => $composableBuilder(
+    column: $table.scheduledAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get scheduleHasTime => $composableBuilder(
+    column: $table.scheduleHasTime,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$TasksTableAnnotationComposer
@@ -2032,6 +2228,19 @@ class $$TasksTableAnnotationComposer
 
   GeneratedColumn<DateTime> get doneAt =>
       $composableBuilder(column: $table.doneAt, builder: (column) => column);
+
+  GeneratedColumn<String> get detail =>
+      $composableBuilder(column: $table.detail, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get scheduledAt => $composableBuilder(
+    column: $table.scheduledAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get scheduleHasTime => $composableBuilder(
+    column: $table.scheduleHasTime,
+    builder: (column) => column,
+  );
 }
 
 class $$TasksTableTableManager
@@ -2075,6 +2284,9 @@ class $$TasksTableTableManager
                 Value<DateTime?> remindAt = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime?> doneAt = const Value.absent(),
+                Value<String?> detail = const Value.absent(),
+                Value<DateTime?> scheduledAt = const Value.absent(),
+                Value<bool> scheduleHasTime = const Value.absent(),
               }) => TasksCompanion(
                 id: id,
                 title: title,
@@ -2089,6 +2301,9 @@ class $$TasksTableTableManager
                 remindAt: remindAt,
                 createdAt: createdAt,
                 doneAt: doneAt,
+                detail: detail,
+                scheduledAt: scheduledAt,
+                scheduleHasTime: scheduleHasTime,
               ),
           createCompanionCallback:
               ({
@@ -2105,6 +2320,9 @@ class $$TasksTableTableManager
                 Value<DateTime?> remindAt = const Value.absent(),
                 required DateTime createdAt,
                 Value<DateTime?> doneAt = const Value.absent(),
+                Value<String?> detail = const Value.absent(),
+                Value<DateTime?> scheduledAt = const Value.absent(),
+                Value<bool> scheduleHasTime = const Value.absent(),
               }) => TasksCompanion.insert(
                 id: id,
                 title: title,
@@ -2119,6 +2337,9 @@ class $$TasksTableTableManager
                 remindAt: remindAt,
                 createdAt: createdAt,
                 doneAt: doneAt,
+                detail: detail,
+                scheduledAt: scheduledAt,
+                scheduleHasTime: scheduleHasTime,
               ),
           withReferenceMapper: (p0) => p0
               .map(

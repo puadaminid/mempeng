@@ -544,4 +544,65 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get methodsButton => 'Metode';
+
+  @override
+  String get noteDetailHint => 'Sub judul (opsional)';
+
+  @override
+  String get noteNoDetail => 'Belum ada sub judul';
+
+  @override
+  String get noteEdit => 'Edit catatan';
+
+  @override
+  String get noteTitleLabel => 'Judul';
+
+  @override
+  String get noteDetailLabel => 'Sub judul';
+
+  @override
+  String get noteSave => 'Simpan';
+
+  @override
+  String get noteCancel => 'Batal';
+
+  @override
+  String get notePlan => 'Rencana';
+
+  @override
+  String get noteCategory => 'Kategori';
+
+  @override
+  String get catNone => 'Kategori';
+
+  @override
+  String get catClear => 'Tanpa kategori';
+
+  @override
+  String get catPriority => 'Prioritas';
+
+  @override
+  String get catScheduled => 'Dijadwalkan';
+
+  @override
+  String get catDelegate => 'Delegasikan';
+
+  @override
+  String get catLater => 'Nanti';
+
+  @override
+  String get notePickDate => 'Pilih tanggal';
+
+  @override
+  String get noteAddTime => 'Tambah jam';
+
+  @override
+  String get noteRemoveTime => 'Hapus jam';
+
+  @override
+  String get noteAddToCalendar => 'Tambah ke Google Kalender';
+
+  @override
+  String get noteCalendarHint =>
+      'Google Kalender terbuka dengan acara terisi. Klik Simpan di sana; pengingatnya mengikuti notifikasi bawaan kalendermu.';
 }

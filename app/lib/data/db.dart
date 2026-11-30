@@ -22,6 +22,15 @@ class Tasks extends Table {
   DateTimeColumn get remindAt => dateTime().nullable()();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get doneAt => dateTime().nullable()();
+
+  /// Sub title shown when the note is opened (schema v2).
+  TextColumn get detail => text().nullable()();
+
+  /// Date for a scheduled note (Eisenhower "schedule"). When
+  /// [scheduleHasTime] is false only the date part matters (schema v2).
+  DateTimeColumn get scheduledAt => dateTime().nullable()();
+  BoolColumn get scheduleHasTime =>
+      boolean().withDefault(const Constant(false))();
 }
 
 class FocusSessions extends Table {
@@ -71,7 +80,20 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        // Notes redesign: existing titles stay, sub title and date start
+        // empty.
+        await m.addColumn(tasks, tasks.detail);
+        await m.addColumn(tasks, tasks.scheduledAt);
+        await m.addColumn(tasks, tasks.scheduleHasTime);
+      }
+    },
+  );
 
   // ---------- tasks ----------
 
@@ -105,11 +127,47 @@ class AppDatabase extends _$AppDatabase {
   Future<Task?> taskById(int id) =>
       (select(tasks)..where((t) => t.id.equals(id))).getSingleOrNull();
 
-  Future<int> addTask(String title, {DateTime? now}) {
+  Future<int> addTask(String title, {String? detail, DateTime? now}) {
     return into(tasks).insert(
       TasksCompanion.insert(
         title: title.trim(),
+        detail: Value(_clean(detail)),
         createdAt: now ?? DateTime.now(),
+      ),
+    );
+  }
+
+  /// Edits a note's title and sub title. An empty title is ignored.
+  Future<void> editNote(int id, {required String title, String? detail}) {
+    final t = title.trim();
+    return (update(tasks)..where((x) => x.id.equals(id))).write(
+      TasksCompanion(
+        title: t.isEmpty ? const Value.absent() : Value(t),
+        detail: Value(_clean(detail)),
+      ),
+    );
+  }
+
+  /// Sets the note's category (an Eisenhower quadrant); null clears it.
+  Future<void> setCategory(int id, Quadrant? q) {
+    final (important, urgent) = switch (q) {
+      Quadrant.doNow => (true, true),
+      Quadrant.schedule => (true, false),
+      Quadrant.delegate => (false, true),
+      Quadrant.drop => (false, false),
+      null => (null, null),
+    };
+    return (update(tasks)..where((x) => x.id.equals(id))).write(
+      TasksCompanion(important: Value(important), urgent: Value(urgent)),
+    );
+  }
+
+  /// Sets or clears the scheduled date of a note.
+  Future<void> setSchedule(int id, DateTime? at, {bool hasTime = false}) {
+    return (update(tasks)..where((x) => x.id.equals(id))).write(
+      TasksCompanion(
+        scheduledAt: Value(at),
+        scheduleHasTime: Value(at != null && hasTime),
       ),
     );
   }
@@ -158,6 +216,9 @@ class AppDatabase extends _$AppDatabase {
     });
   }
 
+  static String? _clean(String? s) =>
+      (s == null || s.trim().isEmpty) ? null : s.trim();
+
   Future<void> savePlan(
     int id, {
     String? outcome,
@@ -165,8 +226,7 @@ class AppDatabase extends _$AppDatabase {
     String? thenAction,
     DateTime? remindAt,
   }) {
-    String? clean(String? s) =>
-        (s == null || s.trim().isEmpty) ? null : s.trim();
+    const clean = _clean;
     return (update(tasks)..where((t) => t.id.equals(id))).write(
       TasksCompanion(
         outcome: Value(clean(outcome)),

@@ -53,10 +53,25 @@ void main() {
       // Capture in the inbox.
       await tester.tap(find.text('Inbox').last);
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField), 'Revisi bab 3 skripsi');
+      await tester.enterText(
+        find.byType(TextField).first,
+        'Revisi bab 3 skripsi',
+      );
+      await tester.enterText(find.byType(TextField).last, 'Metode penelitian');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
       expect(find.text('Revisi bab 3 skripsi'), findsOneWidget);
+      // Only the title shows; tapping it reveals the sub title.
+      expect(find.text('Metode penelitian'), findsNothing);
+      await tester.tap(find.text('Revisi bab 3 skripsi'));
+      await tester.pumpAndSettle();
+      expect(find.text('Metode penelitian'), findsOneWidget);
+      // The category dropdown sets the Eisenhower quadrant.
+      await tester.tap(find.text('Kategori'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Prioritas').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Prioritas'), findsOneWidget);
 
       // Pick it as today's top task; the first pick becomes the frog.
       await tester.tap(find.text('Hari ini').last);
