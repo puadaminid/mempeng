@@ -252,7 +252,7 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
                   16,
                   0,
                   16,
-                  runningAsWallpaper ? 96 : 16,
+                  runningAsWallpaper ? wallpaperBottomInset : 16,
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
