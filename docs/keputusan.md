@@ -6,6 +6,9 @@ Tambahkan entri baru di atas. Format: tanggal · keputusan · alasan singkat.
 | --- | --- | --- |
 | 2026-11-28 | Laptop: halaman utama berisi catatan tugas (kiri), Pomodoro (tengah), Refleksi/Metode (kanan); mode gelap bawaan | Permintaan pengguna: Pomodoro dan tugas di tampilan utama |
 | 2026-11-28 | Laptop: timer mengambang lewat video Picture-in-Picture, dibuka dari tombol Mulai fokus | Jalan di Safari dan Chrome tanpa app native; selalu di atas app lain saat bekerja |
+| 2026-11-30 | Dasbor laptop mengikuti sketsa Amin: kartu putih di latar hitam. Kiri jam + Google Kalender, tengah To-Do List + Kata motivasi, kanan Pomodoro + Jurnal. Metode pindah ke tombol di header | Permintaan pengguna; semua yang dipakai harian terlihat sekaligus |
+| 2026-11-30 | Google Kalender hanya ditampilkan lewat embed resmi Google (iframe) dari alamat yang ditempel pengguna; Mempeng tidak membaca atau menyimpan isi kalender | Tetap tanpa server dan tanpa akun di Mempeng |
+| 2026-11-30 | Jurnal memakai kolom refleksi harian yang sama (tanpa ubah struktur data) | Satu tempat menulis di akhir hari |
 | 2026-11-28 | Tambah versi laptop sebagai web app yang bisa di-install (PWA); di layar lebar semua fitur tampil dalam satu halaman | Memasang di iOS sulit; laptop cukup pakai Chrome/Edge, satu kode Flutter yang sama |
 | 2026-11-28 | Versi laptop: data di IndexedDB browser, nada berbunyi selama jendela terbuka, tanpa Mode Blokir | Browser tidak bisa membisukan app lain atau menjadwalkan alarm |
 | 2026-11-28 | Mitigasi: timer dihitung dari jam mulai; iOS rilis awal tanpa Mode Blokir; Jangan Ganggu dipulihkan otomatis | Risiko timer mati di latar belakang, entitlement Apple, DND tertinggal aktif |

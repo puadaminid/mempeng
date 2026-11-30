@@ -17,7 +17,10 @@ import '../methods/methods_screen.dart';
 /// the screen, and can float in a small always-on-top window
 /// (Picture-in-Picture) while you work in other apps.
 class FocusPanel extends ConsumerStatefulWidget {
-  const FocusPanel({super.key});
+  const FocusPanel({super.key, this.compact = false});
+
+  /// Dashboard card size: icon buttons, smaller heading.
+  final bool compact;
 
   @override
   ConsumerState<FocusPanel> createState() => _FocusPanelState();
@@ -102,10 +105,18 @@ class _FocusPanelState extends ConsumerState<FocusPanel> {
     };
     final dim = s?.clock.isPaused == true || s == null;
 
+    // Compact (dashboard card): icon buttons for the running session so
+    // everything fits in a small card.
+    Widget iconBtn(IconData icon, String tip, VoidCallback onTap) =>
+        IconButton.outlined(
+          tooltip: tip,
+          onPressed: onTap,
+          icon: Icon(icon, size: 20),
+        );
     final buttons = <Widget>[
       if (s == null) ...[
         FilledButton(onPressed: () => _start(next), child: Text(l.focusStart)),
-        if (floating.supported)
+        if (floating.supported && !widget.compact)
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
@@ -114,6 +125,33 @@ class _FocusPanelState extends ConsumerState<FocusPanel> {
               style: t.bodySmall,
             ),
           ),
+      ] else if (s.phase == FocusPhase.focus && widget.compact) ...[
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            iconBtn(
+              s.clock.isPaused ? Icons.play_arrow : Icons.pause,
+              s.clock.isPaused ? l.focusResume : l.focusPause,
+              () => s.clock.isPaused ? ctrl.resume(l) : ctrl.pause(),
+            ),
+            if (floating.supported) ...[
+              const SizedBox(width: 12),
+              iconBtn(
+                Icons.picture_in_picture_alt_outlined,
+                l.floatOpen,
+                _float,
+              ),
+            ],
+            const SizedBox(width: 12),
+            s.blocking
+                ? iconBtn(
+                    Icons.lock_open,
+                    l.focusEmergency,
+                    ctrl.emergencyUnlock,
+                  )
+                : iconBtn(Icons.stop, l.focusStopSession, ctrl.finish),
+          ],
+        ),
       ] else if (s.phase == FocusPhase.focus) ...[
         Row(
           children: [
@@ -152,7 +190,7 @@ class _FocusPanelState extends ConsumerState<FocusPanel> {
           onPressed: () => ctrl.startBreak(l),
           child: Text(l.focusStartBreak(s.breakMin)),
         ),
-        if (s.taskId != null) ...[
+        if (s.taskId != null && !widget.compact) ...[
           const SizedBox(height: 8),
           OutlinedButton(
             onPressed: () async {
@@ -171,40 +209,60 @@ class _FocusPanelState extends ConsumerState<FocusPanel> {
       ],
     ];
 
+    final pad = widget.compact ? 20.0 : 32.0;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(32, 16, 32, 16),
+      padding: EdgeInsets.fromLTRB(pad, 16, pad, 16),
       child: Column(
         children: [
           Row(
             children: [
-              Expanded(child: Text('Pomodoro', style: t.headlineMedium)),
+              Expanded(
+                child: Text(
+                  'Pomodoro',
+                  style: widget.compact ? t.titleMedium : t.headlineMedium,
+                ),
+              ),
               const InfoButton(MethodIds.pomodoro),
             ],
           ),
-          const Spacer(),
-          if (status != null)
-            Text(status, style: t.titleMedium?.copyWith(color: MpColors.muted)),
-          FittedBox(
-            child: Text(
-              time,
-              style: TextStyle(
-                fontSize: 160,
-                fontWeight: FontWeight.w200,
-                letterSpacing: -4,
-                color: dim ? MpColors.muted : null,
-                fontFeatures: const [FontFeature.tabularFigures()],
+          Expanded(
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (status != null)
+                    Text(
+                      status,
+                      style: t.bodyMedium?.copyWith(color: MpColors.muted),
+                    ),
+                  Flexible(
+                    child: FittedBox(
+                      child: Text(
+                        time,
+                        style: TextStyle(
+                          fontSize: 160,
+                          fontWeight: FontWeight.w200,
+                          letterSpacing: -4,
+                          color: dim ? MpColors.muted : null,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (sub != null)
+                    Text(
+                      sub,
+                      textAlign: TextAlign.center,
+                      maxLines: widget.compact ? 1 : 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: (widget.compact ? t.bodySmall : t.bodyLarge)
+                          ?.copyWith(color: MpColors.muted),
+                    ),
+                ],
               ),
             ),
           ),
-          if (sub != null)
-            Text(
-              sub,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: t.bodyLarge?.copyWith(color: MpColors.muted),
-            ),
-          const Spacer(),
+          const SizedBox(height: 8),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: Column(

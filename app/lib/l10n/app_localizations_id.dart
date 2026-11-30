@@ -479,4 +479,69 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tasksTitle => 'Catatan tugas';
+
+  @override
+  String get clockTitle => 'Jam';
+
+  @override
+  String get calendarTitle => 'Google Kalender';
+
+  @override
+  String get calendarEmpty =>
+      'Tempel alamat Google Kalender kamu supaya jadwal hari ini tampil di sini.';
+
+  @override
+  String get calendarSetup => 'Hubungkan kalender';
+
+  @override
+  String get calendarOpen => 'Buka Google Kalender';
+
+  @override
+  String get calendarFieldLabel =>
+      'Alamat Gmail atau link embed Google Kalender';
+
+  @override
+  String get calendarFieldHint => 'nama@gmail.com';
+
+  @override
+  String get calendarInvalid =>
+      'Isi alamat Gmail atau link yang diawali https://calendar.google.com/';
+
+  @override
+  String get calendarNote =>
+      'Kalender dimuat langsung dari Google di browser ini. Mempeng tidak menyimpan atau mengirim isi kalendermu. Kalender pribadi hanya tampil bila browser ini sedang masuk ke akun Google-mu.';
+
+  @override
+  String get calendarSave => 'Simpan';
+
+  @override
+  String get calendarRemove => 'Lepas kalender';
+
+  @override
+  String get calendarPhoneOnly => 'Kalender tampil di versi laptop.';
+
+  @override
+  String get quoteTitle => 'Kata motivasi';
+
+  @override
+  String get quoteNext => 'Kata berikutnya';
+
+  @override
+  String get todoTitle => 'To-Do List';
+
+  @override
+  String get journalTitle => 'Jurnal';
+
+  @override
+  String get journalSubtitle => '2 menit di akhir hari';
+
+  @override
+  String get journalPrompt => 'Tulis jurnal hari ini';
+
+  @override
+  String get journalHint =>
+      'Apa yang selesai, apa yang menghambat, dan satu hal untuk besok';
+
+  @override
+  String get methodsButton => 'Metode';
 }

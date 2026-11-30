@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme.dart';
+import 'features/desktop/cards.dart';
 import 'features/focus/focus_panel.dart';
 import 'features/focus/focus_screen.dart';
 import 'features/inbox/inbox_screen.dart';
@@ -144,8 +145,9 @@ class _HomeShellState extends ConsumerState<HomeShell>
   }
 }
 
-/// Laptop width: tasks on the left, the Pomodoro timer in the middle,
-/// reflection and the method library as tabs on the right. When a session
+/// Laptop width: dashboard grid from Amin's sketch. Clock and calendar on
+/// the left, to-do list and a quote in the middle, Pomodoro and journal on
+/// the right. When a session
 /// runs, the timer can also float in a small always-on-top window.
 const double desktopBreakpoint = 1100;
 
@@ -181,101 +183,171 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
     if (floating.supported) floating.prepare();
   }
 
+  void _openMethods() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(),
+          body: const NarrowPage(child: MethodsScreen()),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final c = MpColors.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final t = Theme.of(context).textTheme;
     ref.listen(focusProvider, (prev, next) {
       if (next == null) ref.read(floatingTimerProvider).close();
     });
-    BoxDecoration side() => BoxDecoration(
-      border: Border(right: BorderSide(color: c.border)),
-    );
+    const gap = SizedBox(width: 16, height: 16);
+    final pageColor = dark ? Colors.black : const Color(0xFFEDEDED);
+    final ink = dark ? Colors.white : Colors.black;
     return Scaffold(
+      backgroundColor: pageColor,
       body: SafeArea(
         child: Column(
           children: [
-            Container(
-              height: 64,
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: c.border)),
-              ),
-              child: Row(
-                children: [
-                  const FocusDot(size: 32),
-                  const SizedBox(width: 12),
-                  Text(l.appName, style: t.titleMedium),
-                  const SizedBox(width: 12),
-                  Text(l.desktopTagline, style: t.bodySmall),
-                  const Spacer(),
-                  IconButton(
-                    tooltip: l.settingsTitle,
-                    icon: const Icon(Icons.tune),
-                    onPressed: () =>
-                        Navigator.of(context).push(SettingsScreen.route()),
-                  ),
-                ],
+            SizedBox(
+              height: 56,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Row(
+                  children: [
+                    const FocusDot(size: 28),
+                    const SizedBox(width: 12),
+                    Text(l.appName, style: t.titleMedium?.copyWith(color: ink)),
+                    const SizedBox(width: 12),
+                    Text(
+                      l.desktopTagline,
+                      style: t.bodySmall?.copyWith(color: MpColors.muted),
+                    ),
+                    const Spacer(),
+                    TextButton.icon(
+                      style: TextButton.styleFrom(foregroundColor: ink),
+                      onPressed: _openMethods,
+                      icon: const Icon(Icons.menu_book_outlined, size: 18),
+                      label: Text(l.methodsButton),
+                    ),
+                    IconButton(
+                      tooltip: l.settingsTitle,
+                      color: ink,
+                      icon: const Icon(Icons.tune),
+                      onPressed: () =>
+                          Navigator.of(context).push(SettingsScreen.route()),
+                    ),
+                  ],
+                ),
               ),
             ),
             Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    flex: 4,
-                    child: DecoratedBox(
-                      decoration: side(),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Expanded(
+                      flex: 22,
                       child: Column(
                         children: [
-                          const Expanded(
-                            flex: 5,
-                            child: TodayScreen(compact: true),
+                          Expanded(
+                            flex: 26,
+                            child: DashCard(child: ClockCard()),
                           ),
-                          Divider(color: c.border),
-                          const Expanded(flex: 6, child: InboxScreen()),
+                          gap,
+                          Expanded(
+                            flex: 74,
+                            child: DashCard(child: CalendarCard()),
+                          ),
                         ],
                       ),
                     ),
-                  ),
-                  Expanded(
-                    flex: 5,
-                    child: DecoratedBox(
-                      decoration: side(),
-                      child: const FocusPanel(),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 3,
-                    child: DefaultTabController(
-                      length: 2,
+                    gap,
+                    Expanded(
+                      flex: 50,
                       child: Column(
                         children: [
-                          TabBar(
-                            labelColor: c.foreground,
-                            unselectedLabelColor: MpColors.muted,
-                            indicatorColor: c.foreground,
-                            dividerColor: c.border,
-                            tabs: [
-                              Tab(text: l.sideReflection),
-                              Tab(text: l.sideMethods),
-                            ],
+                          Expanded(
+                            flex: 66,
+                            child: DashCard(
+                              child: Builder(
+                                builder: (context) => Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    const Expanded(
+                                      child: TodayScreen(compact: true),
+                                    ),
+                                    VerticalDivider(
+                                      width: 1,
+                                      color: MpColors.of(context).border,
+                                    ),
+                                    const Expanded(child: InboxScreen()),
+                                  ],
+                                ),
+                              ),
+                            ),
                           ),
+                          gap,
                           const Expanded(
-                            child: TabBarView(
-                              children: [ReflectionScreen(), MethodsScreen()],
+                            flex: 34,
+                            child: DashCard(child: QuoteCard()),
+                          ),
+                        ],
+                      ),
+                    ),
+                    gap,
+                    const Expanded(
+                      flex: 24,
+                      child: Column(
+                        children: [
+                          Expanded(
+                            flex: 42,
+                            child: DashCard(child: FocusPanel(compact: true)),
+                          ),
+                          gap,
+                          Expanded(
+                            flex: 58,
+                            child: DashCard(
+                              child: ReflectionScreen(journal: true),
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// White rounded card from the laptop sketch. Content inside always uses
+/// the light theme, so the cards stay white on the black page.
+class DashCard extends StatelessWidget {
+  const DashCard({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Theme(
+      data: buildTheme(Brightness.light),
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(22),
+          border: dark ? null : Border.all(color: MpColors.light.border),
+        ),
+        child: Material(type: MaterialType.transparency, child: child),
       ),
     );
   }

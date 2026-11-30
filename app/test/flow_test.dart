@@ -117,13 +117,15 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase(NativeDatabase.memory());
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        prefsProvider.overrideWithValue(prefs),
-        dbProvider.overrideWithValue(db),
-      ],
-      child: const MempengApp(),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          prefsProvider.overrideWithValue(prefs),
+          dbProvider.overrideWithValue(db),
+        ],
+        child: const MempengApp(),
+      ),
+    );
     await settleIo(tester);
     await tester.pumpAndSettle();
 
@@ -133,15 +135,19 @@ void main() {
     expect(find.textContaining('Inbox kosong'), findsOneWidget); // tasks
     expect(find.text('Pomodoro'), findsOneWidget); // timer on the main page
     expect(find.text('25:00'), findsOneWidget);
-    expect(find.text('Satu hal yang diperbaiki besok'), findsOneWidget); // side tab
+    expect(find.text('Tulis jurnal hari ini'), findsOneWidget); // journal
+    expect(find.text('Google Kalender'), findsOneWidget);
+    expect(find.text('Kata motivasi'), findsOneWidget);
+    expect(find.text('Metode'), findsOneWidget); // header button
 
     // Starting focus keeps the main page; the timer runs inline.
     await tester.tap(find.text('Mulai fokus'));
     await settleIo(tester);
-    expect(find.text('Hentikan sesi'), findsOneWidget);
-    expect(find.text('Jeda'), findsOneWidget);
+    // Compact card: icon buttons with tooltips.
+    expect(find.byTooltip('Hentikan sesi'), findsOneWidget);
+    expect(find.byTooltip('Jeda'), findsOneWidget);
     expect(find.text('Catat tugas…'), findsOneWidget); // still on main page
-    await tester.tap(find.text('Hentikan sesi'));
+    await tester.tap(find.byTooltip('Hentikan sesi'));
     await settleIo(tester);
     expect(find.text('Mulai fokus'), findsOneWidget);
 

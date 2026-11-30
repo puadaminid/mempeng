@@ -47,6 +47,8 @@ Semua orang yang ingin fokus. Karena itu setiap metode dijelaskan di dalam app (
 | Rencana kecil "jika–maka" saat membuat tugas | Implementation Intentions | MVP |
 | Refleksi harian 2 menit | Refleksi & self-monitoring | MVP |
 | Pustaka metode: penjelasan, asal-usul, dan dukungan riset tiap metode | Semua metode (lihat metode.md) | MVP |
+| Laptop: tampilan Google Kalender hari ini (embed, hanya baca) | Time Blocking (melihat jadwal; heuristik) | MVP (permintaan pengguna) |
+| Laptop: Kata motivasi harian | Tanpa dasar riset kuat; pengingat ringan saja | MVP (permintaan pengguna) |
 | Blok waktu di kalender | Time Blocking | Nanti |
 | Mode Deep Work (sesi 60–90 menit) | Deep Work | Nanti |
 | Statistik mingguan pola fokus dan waktu layar | Self-monitoring | Nanti |

@@ -184,3 +184,45 @@ final settingsProvider = NotifierProvider<SettingsController, AppSettings>(
 
 /// Laptop: the small always-on-top timer window (no-op elsewhere).
 final floatingTimerProvider = Provider<FloatingTimer>((ref) => FloatingTimer());
+
+/// Laptop: the Google Calendar to embed (a Gmail address or an embed link).
+/// Stored on this device only.
+class CalendarSource extends Notifier<String?> {
+  @override
+  String? build() => ref.read(prefsProvider).getString('calendarSrc');
+
+  Future<void> set(String? value) async {
+    state = value;
+    final p = ref.read(prefsProvider);
+    value == null
+        ? await p.remove('calendarSrc')
+        : await p.setString('calendarSrc', value);
+  }
+}
+
+final calendarSourceProvider = NotifierProvider<CalendarSource, String?>(
+  CalendarSource.new,
+);
+
+/// Turns what the user typed into a Google Calendar embed URL (agenda view),
+/// or null if it is neither a Gmail-style address nor a Google Calendar link.
+Uri? calendarEmbedUrl(String? input) {
+  final v = input?.trim() ?? '';
+  if (v.isEmpty) return null;
+  if (v.startsWith('https://calendar.google.com/')) {
+    final u = Uri.tryParse(v);
+    return u?.host == 'calendar.google.com' ? u : null;
+  }
+  if (RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(v)) {
+    return Uri.https('calendar.google.com', '/calendar/embed', {
+      'src': v,
+      'mode': 'AGENDA',
+      'showTitle': '0',
+      'showPrint': '0',
+      'showTabs': '0',
+      'showCalendars': '0',
+      'showTz': '0',
+    });
+  }
+  return null;
+}

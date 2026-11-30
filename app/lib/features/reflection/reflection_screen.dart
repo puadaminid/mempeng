@@ -12,7 +12,11 @@ import '../methods/methods_screen.dart';
 /// Evening reflection (Self-monitoring): numbers are filled in from the
 /// day's sessions; the user writes one thing to improve tomorrow.
 class ReflectionScreen extends ConsumerStatefulWidget {
-  const ReflectionScreen({super.key});
+  const ReflectionScreen({super.key, this.journal = false});
+
+  /// Laptop "Jurnal" card: the same reflection, framed as a daily journal
+  /// with a larger writing area.
+  final bool journal;
 
   @override
   ConsumerState<ReflectionScreen> createState() => _ReflectionScreenState();
@@ -52,73 +56,96 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
               Row(
                 children: [
                   Expanded(
-                    child: Text(l.reflectionTitle, style: t.headlineMedium),
+                    child: Text(
+                      widget.journal ? l.journalTitle : l.reflectionTitle,
+                      style: t.headlineMedium,
+                    ),
                   ),
                   const InfoButton(MethodIds.selfMonitoring),
                 ],
               ),
-              Text(l.reflectionSubtitle, style: t.bodySmall),
+              Text(
+                widget.journal ? l.journalSubtitle : l.reflectionSubtitle,
+                style: t.bodySmall,
+              ),
               const SizedBox(height: 16),
-              SurfaceCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.reflectionTopDone, style: t.bodySmall),
-                    Text(
-                      '${m.topDone} / ${m.topChosen}',
-                      style: const TextStyle(
-                        fontSize: 34,
-                        fontWeight: FontWeight.w700,
+              if (widget.journal)
+                // Journal card is small: one compact line of today's numbers
+                // so the writing field stays visible.
+                Text(
+                  '${l.reflectionTopDone}: ${m.topDone}/${m.topChosen} · '
+                  '${l.reflectionFocusMin}: ${m.focusMinutes}',
+                  style: t.bodySmall,
+                )
+              else ...[
+                SurfaceCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.reflectionTopDone, style: t.bodySmall),
+                      Text(
+                        '${m.topDone} / ${m.topChosen}',
+                        style: const TextStyle(
+                          fontSize: 34,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              SurfaceCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.reflectionFocusMin, style: t.bodySmall),
-                    Text(
-                      '${m.focusMinutes}',
-                      style: const TextStyle(
-                        fontSize: 34,
-                        fontWeight: FontWeight.w700,
+                const SizedBox(height: 8),
+                SurfaceCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.reflectionFocusMin, style: t.bodySmall),
+                      Text(
+                        '${m.focusMinutes}',
+                        style: const TextStyle(
+                          fontSize: 34,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(3),
-                      child: LinearProgressIndicator(
-                        minHeight: 6,
-                        value: (m.focusMinutes / targetFocusMinutes)
-                            .clamp(0, 1)
-                            .toDouble(),
-                        backgroundColor: c.border,
-                        color: c.foreground,
+                      const SizedBox(height: 8),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(3),
+                        child: LinearProgressIndicator(
+                          minHeight: 6,
+                          value: (m.focusMinutes / targetFocusMinutes)
+                              .clamp(0, 1)
+                              .toDouble(),
+                          backgroundColor: c.border,
+                          color: c.foreground,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      l.reflectionTarget(
-                        targetFocusMinutes,
-                        m.sessionsDone,
-                        m.sessionsStarted,
+                      const SizedBox(height: 8),
+                      Text(
+                        l.reflectionTarget(
+                          targetFocusMinutes,
+                          m.sessionsDone,
+                          m.sessionsStarted,
+                        ),
+                        style: t.bodySmall,
                       ),
-                      style: t.bodySmall,
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
+              ],
+              SizedBox(height: widget.journal ? 16 : 24),
+              Text(
+                widget.journal ? l.journalPrompt : l.reflectionImprove,
+                style: t.titleMedium,
               ),
-              const SizedBox(height: 24),
-              Text(l.reflectionImprove, style: t.titleMedium),
               const SizedBox(height: 8),
               TextField(
                 controller: _note,
-                maxLines: 3,
-                minLines: 2,
-                decoration: InputDecoration(hintText: l.reflectionImproveHint),
+                maxLines: widget.journal ? 8 : 3,
+                minLines: widget.journal ? 5 : 2,
+                decoration: InputDecoration(
+                  hintText: widget.journal
+                      ? l.journalHint
+                      : l.reflectionImproveHint,
+                ),
               ),
               const SizedBox(height: 16),
               Text(l.reflectionLocal, style: t.bodySmall),

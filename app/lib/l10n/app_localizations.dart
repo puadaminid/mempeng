@@ -951,6 +951,126 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Catatan tugas'**
   String get tasksTitle;
+
+  /// No description provided for @clockTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Jam'**
+  String get clockTitle;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Google Kalender'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Tempel alamat Google Kalender kamu supaya jadwal hari ini tampil di sini.'**
+  String get calendarEmpty;
+
+  /// No description provided for @calendarSetup.
+  ///
+  /// In id, this message translates to:
+  /// **'Hubungkan kalender'**
+  String get calendarSetup;
+
+  /// No description provided for @calendarOpen.
+  ///
+  /// In id, this message translates to:
+  /// **'Buka Google Kalender'**
+  String get calendarOpen;
+
+  /// No description provided for @calendarFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alamat Gmail atau link embed Google Kalender'**
+  String get calendarFieldLabel;
+
+  /// No description provided for @calendarFieldHint.
+  ///
+  /// In id, this message translates to:
+  /// **'nama@gmail.com'**
+  String get calendarFieldHint;
+
+  /// No description provided for @calendarInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi alamat Gmail atau link yang diawali https://calendar.google.com/'**
+  String get calendarInvalid;
+
+  /// No description provided for @calendarNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalender dimuat langsung dari Google di browser ini. Mempeng tidak menyimpan atau mengirim isi kalendermu. Kalender pribadi hanya tampil bila browser ini sedang masuk ke akun Google-mu.'**
+  String get calendarNote;
+
+  /// No description provided for @calendarSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan'**
+  String get calendarSave;
+
+  /// No description provided for @calendarRemove.
+  ///
+  /// In id, this message translates to:
+  /// **'Lepas kalender'**
+  String get calendarRemove;
+
+  /// No description provided for @calendarPhoneOnly.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalender tampil di versi laptop.'**
+  String get calendarPhoneOnly;
+
+  /// No description provided for @quoteTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata motivasi'**
+  String get quoteTitle;
+
+  /// No description provided for @quoteNext.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata berikutnya'**
+  String get quoteNext;
+
+  /// No description provided for @todoTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'To-Do List'**
+  String get todoTitle;
+
+  /// No description provided for @journalTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Jurnal'**
+  String get journalTitle;
+
+  /// No description provided for @journalSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'2 menit di akhir hari'**
+  String get journalSubtitle;
+
+  /// No description provided for @journalPrompt.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis jurnal hari ini'**
+  String get journalPrompt;
+
+  /// No description provided for @journalHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Apa yang selesai, apa yang menghambat, dan satu hal untuk besok'**
+  String get journalHint;
+
+  /// No description provided for @methodsButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Metode'**
+  String get methodsButton;
 }
 
 class _AppLocalizationsDelegate
