@@ -145,7 +145,7 @@ class _HomeShellState extends ConsumerState<HomeShell>
   }
 }
 
-/// Laptop width: dashboard grid from Amin's sketch. Clock and calendar on
+/// Laptop width: dashboard grid following Amin's sketch (layout only). Clock and calendar on
 /// the left, to-do list and a quote in the middle, Pomodoro and journal on
 /// the right. When a session
 /// runs, the timer can also float in a small always-on-top window.
@@ -328,8 +328,9 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
   }
 }
 
-/// White rounded card from the laptop sketch. Content inside always uses
-/// the light theme, so the cards stay white on the black page.
+/// Rounded card from the laptop sketch. Dark mode (default): near-black
+/// cards with a thin grey edge on a pitch-black page. Light mode: white
+/// cards on a light grey page.
 class DashCard extends StatelessWidget {
   const DashCard({super.key, required this.child});
 
@@ -338,17 +339,14 @@ class DashCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    return Theme(
-      data: buildTheme(Brightness.light),
-      child: Container(
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(22),
-          border: dark ? null : Border.all(color: MpColors.light.border),
-        ),
-        child: Material(type: MaterialType.transparency, child: child),
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: dark ? const Color(0xFF0A0A0A) : Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: MpColors.of(context).border),
       ),
+      child: Material(type: MaterialType.transparency, child: child),
     );
   }
 }

@@ -3,7 +3,7 @@
 App fokus berbasis metode ilmiah untuk Android dan iOS. Gratis, tanpa akun, semua data di perangkat.
 
 ## Versi laptop (Windows, Mac, Linux)
-Versi laptop adalah web app yang bisa di-install (PWA), alamatnya https://puadaminid.github.io/mempeng/. Di layar lebar (≥ 1100 px) halaman utama berupa dasbor kartu putih di latar hitam: jam digital dan Google Kalender di kiri, To-Do List (Hari ini + Inbox) dan Kata motivasi di tengah, Pomodoro dan Jurnal di kanan. Pustaka metode dibuka dari tombol Metode di atas. Google Kalender dihubungkan lewat ikon kalender: tempel alamat Gmail atau link embed kalender. Saat sesi dimulai, timer juga muncul di jendela kecil mengambang (Picture-in-Picture) yang selalu di atas app lain; tombol play/pause di jendela itu menjeda sesi. Jalan di Safari dan Chrome.
+Versi laptop adalah web app yang bisa di-install (PWA), alamatnya https://puadaminid.github.io/mempeng/. Di layar lebar (≥ 1100 px) halaman utama berupa dasbor kartu gelap di latar hitam pekat: jam digital dan Google Kalender di kiri, To-Do List (Hari ini + Inbox) dan Kata motivasi di tengah, Pomodoro dan Jurnal di kanan. Pustaka metode dibuka dari tombol Metode di atas. Google Kalender dihubungkan lewat ikon kalender: tempel alamat Gmail atau link embed kalender. Saat sesi dimulai, timer juga muncul di jendela kecil mengambang (Picture-in-Picture) yang selalu di atas app lain; tombol play/pause di jendela itu menjeda sesi. Jalan di Safari dan Chrome.
 
 Cara memasang:
 1. Unggah isi folder `build/web` (atau `mempeng-laptop-web.zip`) ke hosting HTTPS gratis. Pilihan termudah:
