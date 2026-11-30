@@ -6,6 +6,7 @@ Tambahkan entri baru di atas. Format: tanggal · keputusan · alasan singkat.
 | --- | --- | --- |
 | 2026-11-28 | Laptop: halaman utama berisi catatan tugas (kiri), Pomodoro (tengah), Refleksi/Metode (kanan); mode gelap bawaan | Permintaan pengguna: Pomodoro dan tugas di tampilan utama |
 | 2026-11-28 | Laptop: timer mengambang lewat video Picture-in-Picture, dibuka dari tombol Mulai fokus | Jalan di Safari dan Chrome tanpa app native; selalu di atas app lain saat bekerja |
+| 2026-11-30 | Kata motivasi berganti tiap 30 menit; hanya kutipan dengan sumber jelas dari CEO, filsuf, atau penemu ternama (nama, peran, dan sumber ditulis) | Permintaan Amin; kutipan yang atribusinya diragukan tidak dipakai |
 | 2026-11-30 | Dasbor laptop mengikuti susunan sketsa Amin (sketsa hanya petunjuk tata letak). Mode gelap hitam pekat: kartu hampir hitam (#0A0A0A) bergaris tipis di latar hitam (#000). Kiri jam + Google Kalender, tengah To-Do List + Kata motivasi, kanan Pomodoro + Jurnal. Metode pindah ke tombol di header | Permintaan pengguna; semua yang dipakai harian terlihat sekaligus |
 | 2026-11-30 | Google Kalender hanya ditampilkan lewat embed resmi Google (iframe) dari alamat yang ditempel pengguna; Mempeng tidak membaca atau menyimpan isi kalender | Tetap tanpa server dan tanpa akun di Mempeng |
 | 2026-11-30 | Jurnal memakai kolom refleksi harian yang sama (tanpa ubah struktur data) | Satu tempat menulis di akhir hari |
