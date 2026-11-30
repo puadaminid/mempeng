@@ -110,7 +110,10 @@ class CalendarCard extends ConsumerWidget {
             child: url != null && calendarEmbedSupported
                 ? ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: calendarEmbed(url),
+                    child: calendarEmbed(
+                      url,
+                      dark: Theme.of(context).brightness == Brightness.dark,
+                    ),
                   )
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
