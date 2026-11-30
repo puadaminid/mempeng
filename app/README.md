@@ -22,7 +22,7 @@ Membangun ulang: `flutter build web --release --no-web-resources-cdn`. File `web
 ```
 flutter pub get
 flutter run                 # HP Android/iPhone yang tersambung, atau emulator
-flutter test                # 14 test: aturan, database, alur utama
+flutter test                # 19 test: aturan, database, alur utama
 flutter analyze
 dart run build_runner build --delete-conflicting-outputs   # setelah mengubah tabel di lib/data/db.dart
 ```
@@ -33,6 +33,7 @@ Butuh Flutter 3.50 (Dart 3.14) atau lebih baru. Teks UI ada di `lib/l10n/app_id.
 | --- | --- | --- |
 | Inbox catat cepat, hapus dengan urungkan | Getting Things Done | Selesai |
 | Eisenhower Matrix (satu tugas per kartu, 4 kuadran) | Eisenhower Matrix | Selesai |
+| Catatan: judul + sub judul (klik untuk buka), edit, dropdown kategori, tanggal jadwal + Tambah ke Google Kalender | Eisenhower Matrix, Implementation Intentions | Selesai |
 | Pilih maks. 3 tugas 20% + satu frog | Pareto Principle, Eat the Frog | Selesai |
 | Hasil akhir wajib + rencana jika–maka + pengingat jam | Goal Setting, Implementation Intentions | Selesai |
 | Timer fokus: layar hitam, hanya timer besar; kontrol muncul 5 detik saat disentuh | Pomodoro Technique | Selesai |

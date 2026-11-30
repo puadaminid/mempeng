@@ -92,4 +92,35 @@ void main() {
     expect((await db.reflectionFor(day))!.improveNote, 'versi kedua');
     expect((await db.lastReflectionBefore('2026-11-29'))!.focusMin, 25);
   });
+
+  test('notes keep a sub title and can be edited', () async {
+    final id = await db.addTask(' Laporan ', detail: ' bab 2 ');
+    var t = (await db.taskById(id))!;
+    expect(t.title, 'Laporan');
+    expect(t.detail, 'bab 2');
+    await db.editNote(id, title: 'Laporan akhir', detail: '');
+    t = (await db.taskById(id))!;
+    expect(t.title, 'Laporan akhir');
+    expect(t.detail, isNull);
+    await db.editNote(id, title: '  ', detail: 'x');
+    expect((await db.taskById(id))!.title, 'Laporan akhir');
+  });
+
+  test(
+    'category maps to the Eisenhower quadrant and schedule is stored',
+    () async {
+      final id = await db.addTask('Rapat');
+      await db.setCategory(id, Quadrant.schedule);
+      var t = (await db.taskById(id))!;
+      expect(quadrantOf(t.important, t.urgent), Quadrant.schedule);
+      await db.setSchedule(id, DateTime(2026, 12, 3, 9, 30), hasTime: true);
+      t = (await db.taskById(id))!;
+      expect(t.scheduledAt, DateTime(2026, 12, 3, 9, 30));
+      expect(t.scheduleHasTime, isTrue);
+      await db.setCategory(id, null);
+      t = (await db.taskById(id))!;
+      expect(t.important, isNull);
+      expect(t.urgent, isNull);
+    },
+  );
 }

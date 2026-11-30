@@ -9,6 +9,7 @@ import '../../state/providers.dart';
 import '../../widgets/common.dart';
 import '../methods/method.dart';
 import '../methods/methods_screen.dart';
+import '../notes/note_tile.dart';
 import 'matrix_screen.dart';
 
 /// Quick capture (Getting Things Done). Everything goes here first.
@@ -21,11 +22,13 @@ class InboxScreen extends ConsumerStatefulWidget {
 
 class _InboxScreenState extends ConsumerState<InboxScreen> {
   final _input = TextEditingController();
+  final _detail = TextEditingController();
   final _focus = FocusNode();
 
   @override
   void dispose() {
     _input.dispose();
+    _detail.dispose();
     _focus.dispose();
     super.dispose();
   }
@@ -33,8 +36,9 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
   Future<void> _add() async {
     final text = _input.text.trim();
     if (text.isEmpty) return;
-    await ref.read(dbProvider).addTask(text);
+    await ref.read(dbProvider).addTask(text, detail: _detail.text);
     _input.clear();
+    _detail.clear();
     _focus.requestFocus();
   }
 
@@ -71,6 +75,16 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
                   ),
                 ),
               ),
+              TextField(
+                controller: _detail,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _add(),
+                style: Theme.of(context).textTheme.bodyMedium,
+                decoration: InputDecoration(
+                  hintText: l.noteDetailHint,
+                  isDense: true,
+                ),
+              ),
               const SizedBox(height: 8),
               if (tasks.isEmpty) EmptyState(title: l.inboxEmpty),
               for (final task in tasks) _InboxRow(task: task),
@@ -97,7 +111,6 @@ class _InboxRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final q = quadrantOf(task.important, task.urgent);
     final db = ref.read(dbProvider);
     return Dismissible(
       key: ValueKey(task.id),
@@ -121,25 +134,7 @@ class _InboxRow extends ConsumerWidget {
           ),
         );
       },
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(color: MpColors.of(context).border),
-          ),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(task.title, style: const TextStyle(fontSize: 16)),
-            ),
-            if (q != null) ...[
-              const SizedBox(width: 8),
-              Pill(quadrantShort(l, q), filled: q == Quadrant.doNow),
-            ],
-          ],
-        ),
-      ),
+      child: NoteTile(task: task),
     );
   }
 }

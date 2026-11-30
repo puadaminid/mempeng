@@ -4,6 +4,7 @@ Tambahkan entri baru di atas. Format: tanggal · keputusan · alasan singkat.
 
 | Tanggal | Keputusan | Alasan |
 | --- | --- | --- |
+| 2026-11-30 | Catatan punya Judul dan Sub judul; di daftar hanya judul tampil, sub judul muncul saat judul diklik; catatan bisa diedit. Dropdown kategori di kanan: Prioritas, Dijadwalkan, Delegasikan, Nanti (= empat kuadran Eisenhower Matrix, heuristik). Dijadwalkan punya tanggal (jam opsional) dan tombol Tambah ke Google Kalender (link isian Google, pengguna klik Simpan sendiri). Struktur data v2: kolom detail, scheduled_at, schedule_has_time; data lama tetap | Permintaan Amin; tanpa akun/server sehingga Mempeng tidak menulis langsung ke kalender (butuh OAuth) |
 | 2026-11-28 | Laptop: halaman utama berisi catatan tugas (kiri), Pomodoro (tengah), Refleksi/Metode (kanan); mode gelap bawaan | Permintaan pengguna: Pomodoro dan tugas di tampilan utama |
 | 2026-11-28 | Laptop: timer mengambang lewat video Picture-in-Picture, dibuka dari tombol Mulai fokus | Jalan di Safari dan Chrome tanpa app native; selalu di atas app lain saat bekerja |
 | 2026-11-30 | Saat dipakai sebagai wallpaper Plash (macOS), dasbor menyisakan ruang 96 px di bawah untuk Dock | Tombol Simpan jurnal dan bagian bawah kartu tertutup Dock |
