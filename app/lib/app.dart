@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme.dart';
+import 'core/wallpaper_stub.dart'
+    if (dart.library.js_interop) 'core/wallpaper_web.dart';
 import 'features/desktop/cards.dart';
 import 'features/focus/focus_panel.dart';
 import 'features/focus/focus_screen.dart';
@@ -244,7 +246,14 @@ class _DesktopHomeState extends ConsumerState<DesktopHome> {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                // As a Plash wallpaper the macOS Dock sits over the bottom
+                // ~80 px; keep the cards (journal Save button) above it.
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  0,
+                  16,
+                  runningAsWallpaper ? 96 : 16,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
