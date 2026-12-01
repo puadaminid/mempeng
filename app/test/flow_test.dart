@@ -151,7 +151,11 @@ void main() {
     expect(find.text('Pomodoro'), findsOneWidget); // timer on the main page
     expect(find.text('25:00'), findsOneWidget);
     expect(find.text('Tulis jurnal hari ini'), findsOneWidget); // journal
-    expect(find.text('Google Kalender'), findsOneWidget);
+    expect(find.byTooltip('Bulan berikutnya'), findsOneWidget);
+    expect(
+      find.textContaining('Belum ada catatan Dijadwalkan'),
+      findsOneWidget,
+    );
     expect(find.text('Kata motivasi'), findsOneWidget);
     expect(find.text('Metode'), findsOneWidget); // header button
 

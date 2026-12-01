@@ -509,41 +509,26 @@ class AppLocalizationsId extends AppLocalizations {
   String get clockTitle => 'Jam';
 
   @override
-  String get calendarTitle => 'Google Kalender';
+  String get calendarTitle => 'Kalender';
 
   @override
-  String get calendarEmpty =>
-      'Tempel alamat Google Kalender kamu supaya jadwal hari ini tampil di sini.';
+  String get calendarPrev => 'Bulan sebelumnya';
 
   @override
-  String get calendarSetup => 'Hubungkan kalender';
+  String get calendarNext => 'Bulan berikutnya';
 
   @override
-  String get calendarOpen => 'Buka Google Kalender';
+  String get calendarToday => 'Hari ini';
 
   @override
-  String get calendarFieldLabel =>
-      'Alamat Gmail atau link embed Google Kalender';
+  String get calendarAllDay => 'Seharian';
 
   @override
-  String get calendarFieldHint => 'nama@gmail.com';
+  String get calendarAdd => 'Tambah catatan di tanggal ini';
 
   @override
-  String get calendarInvalid =>
-      'Isi alamat Gmail atau link yang diawali https://calendar.google.com/';
-
-  @override
-  String get calendarNote =>
-      'Kalender dimuat langsung dari Google di browser ini. Mempeng tidak menyimpan atau mengirim isi kalendermu. Kalender pribadi hanya tampil bila browser ini sedang masuk ke akun Google-mu.';
-
-  @override
-  String get calendarSave => 'Simpan';
-
-  @override
-  String get calendarRemove => 'Lepas kalender';
-
-  @override
-  String get calendarPhoneOnly => 'Kalender tampil di versi laptop.';
+  String get calendarDayEmpty =>
+      'Belum ada catatan Dijadwalkan di tanggal ini.';
 
   @override
   String get quoteTitle => 'Kata motivasi';
@@ -623,11 +608,4 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get noteRemoveTime => 'Hapus jam';
-
-  @override
-  String get noteAddToCalendar => 'Tambah ke Google Kalender';
-
-  @override
-  String get noteCalendarHint =>
-      'Google Kalender terbuka dengan acara terisi. Klik Simpan di sana; pengingatnya mengikuti notifikasi bawaan kalendermu.';
 }

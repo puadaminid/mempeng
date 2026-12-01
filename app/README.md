@@ -3,7 +3,7 @@
 App fokus berbasis metode ilmiah untuk Android dan iOS. Gratis, tanpa akun, semua data di perangkat.
 
 ## Versi laptop (Windows, Mac, Linux)
-Versi laptop adalah web app yang bisa di-install (PWA), alamatnya https://puadaminid.github.io/mempeng/. Di layar lebar (≥ 1100 px) halaman utama berupa dasbor kartu gelap di latar hitam pekat: jam digital dan Google Kalender di kiri, To-Do List (Hari ini + Inbox) dan Kata motivasi di tengah, Pomodoro dan Jurnal di kanan. Pustaka metode dibuka dari tombol Metode di atas. Google Kalender dihubungkan lewat ikon kalender: tempel alamat Gmail atau link embed kalender. Saat sesi dimulai, timer juga muncul di jendela kecil mengambang (Picture-in-Picture) yang selalu di atas app lain; tombol play/pause di jendela itu menjeda sesi. Jalan di Safari dan Chrome.
+Versi laptop adalah web app yang bisa di-install (PWA), alamatnya https://puadaminid.github.io/mempeng/. Di layar lebar (≥ 1100 px) halaman utama berupa dasbor kartu gelap di latar hitam pekat: jam digital dan kalender di kiri, To-Do List (Hari ini + Inbox) dan Kata motivasi di tengah, Pomodoro dan Jurnal di kanan. Pustaka metode dibuka dari tombol Metode di atas. Kalender bawaan menampilkan satu bulan; di bawahnya agenda hari ini atau tanggal yang diklik, yaitu catatan Dijadwalkan bertanggal (sama dengan Inbox). Tombol + menambah catatan di tanggal itu. Saat sesi dimulai, timer juga muncul di jendela kecil mengambang (Picture-in-Picture) yang selalu di atas app lain; tombol play/pause di jendela itu menjeda sesi. Jalan di Safari dan Chrome.
 
 Cara memasang:
 1. Unggah isi folder `build/web` (atau `mempeng-laptop-web.zip`) ke hosting HTTPS gratis. Pilihan termudah:
@@ -33,7 +33,7 @@ Butuh Flutter 3.50 (Dart 3.14) atau lebih baru. Teks UI ada di `lib/l10n/app_id.
 | --- | --- | --- |
 | Inbox catat cepat, hapus dengan urungkan | Getting Things Done | Selesai |
 | Eisenhower Matrix (satu tugas per kartu, 4 kuadran) | Eisenhower Matrix | Selesai |
-| Catatan: judul + sub judul (klik untuk buka), edit, dropdown kategori, tanggal jadwal + Tambah ke Google Kalender | Eisenhower Matrix, Implementation Intentions | Selesai |
+| Catatan: judul + sub judul (klik untuk buka), edit, dropdown kategori, tanggal jadwal (jam opsional) yang tampil di kalender laptop | Eisenhower Matrix, Implementation Intentions | Selesai |
 | Pilih maks. 3 tugas 20% + satu frog | Pareto Principle, Eat the Frog | Selesai |
 | Hasil akhir wajib + rencana jika–maka + pengingat jam | Goal Setting, Implementation Intentions | Selesai |
 | Timer fokus: layar hitam, hanya timer besar; kontrol muncul 5 detik saat disentuh | Pomodoro Technique | Selesai |

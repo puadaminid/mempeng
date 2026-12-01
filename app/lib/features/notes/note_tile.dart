@@ -1,13 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme.dart';
-import '../../core/wallpaper_stub.dart'
-    if (dart.library.js_interop) '../../core/wallpaper_web.dart';
 import '../../data/db.dart';
-import '../../domain/calendar_link.dart';
 import '../../domain/rules.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/providers.dart';
@@ -102,35 +98,6 @@ class _NoteTileState extends ConsumerState<NoteTile> {
       setState(() => _open = true);
       if (task.scheduledAt == null) await _pickDate();
     }
-  }
-
-  Future<void> _addToCalendar() async {
-    final at = task.scheduledAt;
-    if (at == null) return;
-    final l = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    await launchUrl(
-      googleCalendarLink(
-        title: task.title,
-        details: task.detail,
-        at: at,
-        hasTime: task.scheduleHasTime,
-      ),
-      webOnlyWindowName: '_blank',
-    );
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(l.noteCalendarHint),
-        // As a Plash wallpaper the Dock covers the bottom of the screen.
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.fromLTRB(
-          16,
-          0,
-          16,
-          runningAsWallpaper ? wallpaperBottomInset : 16,
-        ),
-      ),
-    );
   }
 
   @override
@@ -228,13 +195,6 @@ class _NoteTileState extends ConsumerState<NoteTile> {
                                       )
                                 : _pickTime,
                           ),
-                        if (at != null)
-                          _SmallButton(
-                            icon: Icons.open_in_new,
-                            label: l.noteAddToCalendar,
-                            onTap: _addToCalendar,
-                            strong: true,
-                          ),
                       ],
                     ),
                   ],
@@ -270,23 +230,18 @@ class _SmallButton extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
-    this.strong = false,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  final bool strong;
 
   @override
   Widget build(BuildContext context) {
     final c = MpColors.of(context);
-    final fg = strong ? c.background : c.foreground;
     return Material(
-      color: strong ? c.foreground : Colors.transparent,
-      shape: StadiumBorder(
-        side: BorderSide(color: strong ? c.foreground : c.border),
-      ),
+      color: Colors.transparent,
+      shape: StadiumBorder(side: BorderSide(color: c.border)),
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: onTap,
@@ -295,9 +250,9 @@ class _SmallButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 14, color: fg),
+              Icon(icon, size: 14, color: c.foreground),
               const SizedBox(width: 6),
-              Text(label, style: TextStyle(fontSize: 12, color: fg)),
+              Text(label, style: TextStyle(fontSize: 12, color: c.foreground)),
             ],
           ),
         ),

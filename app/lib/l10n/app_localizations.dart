@@ -997,68 +997,44 @@ abstract class AppLocalizations {
   /// No description provided for @calendarTitle.
   ///
   /// In id, this message translates to:
-  /// **'Google Kalender'**
+  /// **'Kalender'**
   String get calendarTitle;
 
-  /// No description provided for @calendarEmpty.
+  /// No description provided for @calendarPrev.
   ///
   /// In id, this message translates to:
-  /// **'Tempel alamat Google Kalender kamu supaya jadwal hari ini tampil di sini.'**
-  String get calendarEmpty;
+  /// **'Bulan sebelumnya'**
+  String get calendarPrev;
 
-  /// No description provided for @calendarSetup.
+  /// No description provided for @calendarNext.
   ///
   /// In id, this message translates to:
-  /// **'Hubungkan kalender'**
-  String get calendarSetup;
+  /// **'Bulan berikutnya'**
+  String get calendarNext;
 
-  /// No description provided for @calendarOpen.
+  /// No description provided for @calendarToday.
   ///
   /// In id, this message translates to:
-  /// **'Buka Google Kalender'**
-  String get calendarOpen;
+  /// **'Hari ini'**
+  String get calendarToday;
 
-  /// No description provided for @calendarFieldLabel.
+  /// No description provided for @calendarAllDay.
   ///
   /// In id, this message translates to:
-  /// **'Alamat Gmail atau link embed Google Kalender'**
-  String get calendarFieldLabel;
+  /// **'Seharian'**
+  String get calendarAllDay;
 
-  /// No description provided for @calendarFieldHint.
+  /// No description provided for @calendarAdd.
   ///
   /// In id, this message translates to:
-  /// **'nama@gmail.com'**
-  String get calendarFieldHint;
+  /// **'Tambah catatan di tanggal ini'**
+  String get calendarAdd;
 
-  /// No description provided for @calendarInvalid.
+  /// No description provided for @calendarDayEmpty.
   ///
   /// In id, this message translates to:
-  /// **'Isi alamat Gmail atau link yang diawali https://calendar.google.com/'**
-  String get calendarInvalid;
-
-  /// No description provided for @calendarNote.
-  ///
-  /// In id, this message translates to:
-  /// **'Kalender dimuat langsung dari Google di browser ini. Mempeng tidak menyimpan atau mengirim isi kalendermu. Kalender pribadi hanya tampil bila browser ini sedang masuk ke akun Google-mu.'**
-  String get calendarNote;
-
-  /// No description provided for @calendarSave.
-  ///
-  /// In id, this message translates to:
-  /// **'Simpan'**
-  String get calendarSave;
-
-  /// No description provided for @calendarRemove.
-  ///
-  /// In id, this message translates to:
-  /// **'Lepas kalender'**
-  String get calendarRemove;
-
-  /// No description provided for @calendarPhoneOnly.
-  ///
-  /// In id, this message translates to:
-  /// **'Kalender tampil di versi laptop.'**
-  String get calendarPhoneOnly;
+  /// **'Belum ada catatan Dijadwalkan di tanggal ini.'**
+  String get calendarDayEmpty;
 
   /// No description provided for @quoteTitle.
   ///
@@ -1215,18 +1191,6 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Hapus jam'**
   String get noteRemoveTime;
-
-  /// No description provided for @noteAddToCalendar.
-  ///
-  /// In id, this message translates to:
-  /// **'Tambah ke Google Kalender'**
-  String get noteAddToCalendar;
-
-  /// No description provided for @noteCalendarHint.
-  ///
-  /// In id, this message translates to:
-  /// **'Google Kalender terbuka dengan acara terisi. Klik Simpan di sana; pengingatnya mengikuti notifikasi bawaan kalendermu.'**
-  String get noteCalendarHint;
 }
 
 class _AppLocalizationsDelegate
