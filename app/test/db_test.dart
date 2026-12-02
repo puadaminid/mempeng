@@ -123,4 +123,29 @@ void main() {
       expect(t.urgent, isNull);
     },
   );
+
+  test('calendar shows dated notes in Dijadwalkan only', () async {
+    final a = await db.addTask('Rapat');
+    await db.setCategory(a, Quadrant.schedule);
+    await db.setSchedule(a, DateTime(2026, 12, 3, 9, 30), hasTime: true);
+    final b = await db.addScheduledNote(
+      'Bayar listrik',
+      at: DateTime(2026, 12, 2),
+    );
+    final c = await db.addTask('Tanpa tanggal');
+    await db.setCategory(c, Quadrant.schedule);
+    final d = await db.addTask('Pindah kategori');
+    await db.setCategory(d, Quadrant.schedule);
+    await db.setSchedule(d, DateTime(2026, 12, 5));
+    await db.setCategory(d, Quadrant.doNow);
+
+    final shown = await db.watchScheduled().first;
+    expect(shown.map((t) => t.id), [b, a]);
+    // A note added from the calendar is also in the inbox.
+    final inbox = await db.watchInbox().first;
+    expect(inbox.map((t) => t.id), contains(b));
+    final t = (await db.taskById(b))!;
+    expect(quadrantOf(t.important, t.urgent), Quadrant.schedule);
+    expect(t.scheduleHasTime, isFalse);
+  });
 }

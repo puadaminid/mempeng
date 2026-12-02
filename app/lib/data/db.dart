@@ -118,6 +118,45 @@ class AppDatabase extends _$AppDatabase {
         .watch();
   }
 
+  /// Notes in the "Dijadwalkan" category that have a date, for the
+  /// built-in calendar. Done notes stay (shown struck through).
+  Stream<List<Task>> watchScheduled() {
+    return (select(tasks)
+          ..where(
+            (t) =>
+                t.scheduledAt.isNotNull() &
+                t.important.equals(true) &
+                t.urgent.equals(false) &
+                t.status.isNotValue('archived'),
+          )
+          ..orderBy([
+            (t) => OrderingTerm.asc(t.scheduledAt),
+            (t) => OrderingTerm.asc(t.id),
+          ]))
+        .watch();
+  }
+
+  /// Adds a note straight into "Dijadwalkan" on [at] (from the calendar).
+  Future<int> addScheduledNote(
+    String title, {
+    String? detail,
+    required DateTime at,
+    bool hasTime = false,
+    DateTime? now,
+  }) {
+    return into(tasks).insert(
+      TasksCompanion.insert(
+        title: title.trim(),
+        detail: Value(_clean(detail)),
+        createdAt: now ?? DateTime.now(),
+        important: const Value(true),
+        urgent: const Value(false),
+        scheduledAt: Value(at),
+        scheduleHasTime: Value(hasTime),
+      ),
+    );
+  }
+
   Future<List<Task>> topFor(String day) =>
       (select(tasks)..where(
             (t) => t.topDate.equals(day) & t.status.isNotValue('archived'),
